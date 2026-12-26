@@ -1,7 +1,10 @@
 # eng-harness
 
-Reduce the terminal and MCP output your coding agent reads, without model calls. The same CLI
-also routes engineering research prompts and runs opt-in EECS simulations with evidence.
+An LLM-agnostic command-line harness for engineering research. It reads your question, loads only
+the domain rules and skills the question needs. Native, compatible and custom HTTP profiles share
+the same prompts. An opt-in EECS execution plane verifies simulated results and records evidence.
+It also reduces token usage automatically by compacting terminal output and MCP results, without
+model calls.
 
 | Domain | Covers | Skills |
 |---|---|---|
