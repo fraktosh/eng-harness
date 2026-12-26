@@ -1,0 +1,14 @@
+# Labelled queries used by tests/test_router.py and scripts/benchmark.py.
+# skills: expected selection, best first.
+- { prompt: "Verify stability of a PID controller with 20 ms loop delay", domains: [eecs], skills: [derivation_check] }
+- { prompt: "Implement the extended Kalman filter from this paper in Python", domains: [eecs], skills: [paper_to_code] }
+- { prompt: "Design an experiment to benchmark two SLAM pipelines on a TurtleBot", domains: [eecs], skills: [experiment_design] }
+- { prompt: "Compare heat exchanger fouling models for crude preheat trains", domains: [che], skills: [literature_synthesis] }
+- { prompt: "Derive the rate law for a Langmuir-Hinshelwood catalyst", domains: [che], skills: [derivation_check] }
+- { prompt: "Simulate a non-isothermal CSTR and size the cooling jacket", domains: [che], skills: [process_model] }
+- { prompt: "Check my buckling calculation for a pinned steel column", domains: [mech], skills: [derivation_check] }
+- { prompt: "Is my finite element mesh converged at the fillet?", domains: [mech], skills: [fea_verification] }
+- { prompt: "Plan a strain gauge test plan for a cantilever beam with uncertainty", domains: [mech], skills: [experiment_design] }
+- { prompt: "Clean up this BibTeX file and fix every citation", domains: [tex], skills: [bib_cleanup] }
+- { prompt: "Draw a TikZ block diagram of the sensor fusion pipeline", domains: [tex], skills: [figure_tikz] }
+- { prompt: "Typeset the CSTR energy balance equation in LaTeX", domains: [che, tex], skills: [equation_format] }
