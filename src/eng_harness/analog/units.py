@@ -23,9 +23,7 @@ _SUFFIXES: tuple[tuple[str, float], ...] = (
 _NUMBER = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
 #: ``2k2`` means 2.2 k, as component values are printed. SPICE case rules still apply, so
 #: ``1m5`` is 1.5 milli and 1.5 mega must be written ``1meg5`` or ``1.5meg``.
-_EMBEDDED = re.compile(
-    r"^([+-]?)(\d+)(meg|mil|[tgkmunpf])(\d+)$", re.IGNORECASE
-)
+_EMBEDDED = re.compile(r"^([+-]?)(\d+)(meg|mil|[tgkmunpf])(\d+)$", re.IGNORECASE)
 
 _DISPLAY = (
     ("G", 1e9),

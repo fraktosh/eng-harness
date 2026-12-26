@@ -152,6 +152,30 @@ produce verifiable evidence. See the [execution guide](docs/execution.md) for co
 compatibility, trust boundaries, safety and retention, and the [100-item coverage report](docs/coverage.md)
 for external references and open verification work.
 
+## Parts: the catalog, not memory
+
+A model will quote a part number that looks right and does not exist. `eng-harness parts` asks
+DigiKey's Product Search API v4 instead, so the price, the stock figure and the datasheet link
+come from the vendor rather than from a plausible-sounding guess.
+
+```bash
+eng-harness parts search "LM358 SOIC" -n 5
+eng-harness parts show LM358DR
+eng-harness parts sources      # which EDA library sources a tool may fetch itself
+eng-harness parts mcp          # serve the catalog over MCP on stdio
+```
+
+Credentials are the agent's: `DIGIKEY_CLIENT_ID` and `DIGIKEY_CLIENT_SECRET` arrive from whatever
+launches the command, and nothing is written to disk or to `config.yaml`. There is no official
+DigiKey MCP server, so this is the vendor's own API rather than a second-hand wrapper; the MCP
+server here exposes `search_parts`, `get_part` and `library_sources`.
+
+Library **files** are a separate question, and `parts sources` answers it without flattery:
+KiCad's own libraries are already local and authoritative, SnapEDA and SamacSys hand files over
+through a signed-in browser download, Ultra Librarian is a commercial arrangement. A downloaded
+file goes through `eng-harness kicad import`, which parses it, refuses anything that would add
+nothing, and prints the library id plus the environment variables that make the gate see it.
+
 ## How it works
 
 1. **Route.** The prompt is matched against trigger keywords in each `manifest.yaml`, with simple

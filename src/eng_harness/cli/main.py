@@ -12,6 +12,7 @@ import typer
 from eng_harness.cli import circuits as circuits_cli
 from eng_harness.cli import compaction as compaction_cli
 from eng_harness.cli import execution as execution_cli
+from eng_harness.cli import parts as parts_cli
 from eng_harness.config import Config, load_config
 from eng_harness.core.compiler import CompiledPrompt
 from eng_harness.core.context import dedupe, with_context
@@ -34,6 +35,7 @@ app.command("capabilities")(execution_cli.discover)
 app.command("execute")(execution_cli.execute)
 app.add_typer(circuits_cli.spice_app, name="spice")
 app.add_typer(circuits_cli.kicad_app, name="kicad")
+app.add_typer(parts_cli.parts_app, name="parts")
 app.command("doctor")(circuits_cli.doctor)
 app.command("compact")(compaction_cli.terminal)
 app.command("compact-mcp")(compaction_cli.proxy)

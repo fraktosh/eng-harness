@@ -321,7 +321,4 @@ def render(check: Check) -> str:
     measured = with_unit(format_si(check.measured), check.unit)
     expected = with_unit(format_si(check.expected), check.unit)
     tolerance = with_unit(format_si(check.tolerance), check.unit)
-    return (
-        f"  {check.name:<22}{measured:>16}  "
-        f"expected {expected:>16} ± {tolerance:<12}{verdict}"
-    )
+    return f"  {check.name:<22}{measured:>16}  expected {expected:>16} ± {tolerance:<12}{verdict}"

@@ -241,6 +241,23 @@ def _index_or_exit(refresh: bool) -> kicad.LibraryIndex:
     return kicad.discover(refresh=refresh)
 
 
+@kicad_app.command("import")
+def kicad_import(
+    source: Annotated[Path, typer.Argument(help="Downloaded .kicad_sym or .kicad_mod file.")],
+    into: Annotated[Path, typer.Option("--into", help="Library folder to install into.")] = Path(
+        "libs"
+    ),
+    library: Annotated[
+        str | None, typer.Option("--library", help="Library nickname, e.g. SnapEDA.")
+    ] = None,
+) -> None:
+    """Install a downloaded symbol or footprint after proving it parses."""
+    imported = kicad.imports.import_file(source, into, library=library)
+    typer.echo(f"imported {imported.kind.value}: {imported.library_id}")
+    typer.echo(f"  {imported.path}")
+    typer.echo(kicad.imports.library_hint(into))
+
+
 @kicad_app.command("symbols")
 def kicad_symbols(
     query: Annotated[str, typer.Argument(help="Substring to match, case-insensitive.")],
