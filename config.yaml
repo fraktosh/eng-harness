@@ -1,0 +1,26 @@
+# Lookup order: --config, $ENG_HARNESS_CONFIG, ./config.yaml, built-in defaults.
+# API keys are read from environment variables only; never put them here.
+provider: anthropic            # anthropic | openai | gemini | local
+
+providers:
+  anthropic: { model: claude-opus-5-6 }
+  openai:    { model: gpt-6.2-sol }
+  gemini:    { model: gemini-3.8-flash }
+  local:                       # Ollama shown; vLLM is usually :8000/v1, llama.cpp :8080/v1
+    model: llama3.1
+    base_url: http://localhost:11434/v1
+    max_output_tokens: 4096    # must fit the local model's context window
+
+max_output_tokens: 16000       # includes hidden reasoning tokens on reasoning models
+# effort: low                  # optional: low | medium | high (provider/model must support it)
+
+budget:
+  max_system_tokens: 1500      # hard cap on the compiled system prompt
+  on_exceed: fail              # fail | warn, when a module exceeds its manifest limit
+
+cache:
+  enabled: true
+  dir: .eng-harness/cache      # plaintext prompts and answers; keep out of git
+  ttl_days: 30
+
+domain_dirs: []                # extra domain folders; ./domains is always searched
