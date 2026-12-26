@@ -1,0 +1,5 @@
+{
+  "capability": "device_reset",
+  "device": "sim-board-r1-0001",
+  "arguments": {}
+}

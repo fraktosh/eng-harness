@@ -1,0 +1,60 @@
+provider: openrouter
+providers:
+  openrouter:
+    model: vendor/model-id
+  local-vllm:
+    api: chat_completions
+    base_url: http://127.0.0.1:8000/v1
+    model: served-model-id
+    timeout_seconds: 90
+  cohere:
+    api: json
+    endpoint: https://api.cohere.com/v2/chat
+    api_key_env: COHERE_API_KEY
+    model: cohere-model-id
+    json_api:
+      request:
+        model: "{model}"
+        messages:
+          - {role: system, content: "{system}"}
+          - {role: user, content: "{user}"}
+        max_tokens: "{max_output_tokens}"
+      response:
+        text: /message/content/0/text
+        input_tokens: /usage/tokens/input_tokens
+        output_tokens: /usage/tokens/output_tokens
+        finish_reason: /finish_reason
+        finish_map: {COMPLETE: stop, MAX_TOKENS: length}
+  azure:
+    api: chat_completions
+    base_url: https://RESOURCE.openai.azure.com/openai/v1
+    api_key_env: AZURE_OPENAI_API_KEY
+    api_key_header: api-key
+    model: deployment-name
+    token_parameter: max_completion_tokens
+  vertex:
+    api: gemini
+    endpoint: https://REGION-aiplatform.googleapis.com/v1/projects/PROJECT/locations/REGION/publishers/google/models/{model}:generateContent
+    api_key_env: VERTEX_ACCESS_TOKEN
+    api_key_header: Authorization
+    model: vertex-model-id
+  bedrock:
+    api: chat_completions
+    base_url: https://bedrock-runtime.REGION.amazonaws.com/openai/v1
+    api_key_env: AWS_BEARER_TOKEN_BEDROCK
+    model: bedrock-chat-model-id
+  replicate:
+    api: json
+    endpoint: https://api.replicate.com/v1/predictions
+    api_key_env: REPLICATE_API_TOKEN
+    extra_headers: {Prefer: wait}
+    model: version-id
+    json_api:
+      request:
+        version: "{model}"
+        input:
+          prompt: "{prompt}"
+      response:
+        text: /output
+        finish_reason: /status
+        finish_map: {succeeded: stop, canceled: other, failed: other}

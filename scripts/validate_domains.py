@@ -10,7 +10,10 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from eng_harness.catalog import load_catalog
 from eng_harness.core.tokens import TokenCounter
+from eng_harness.errors import DomainError
+from eng_harness.registry import Registry
 from eng_harness.validation import validate
 
 
@@ -22,6 +25,13 @@ def main() -> int:
         return 1
     counter = TokenCounter()
     report = validate(root, counter)
+    if root.resolve() == default and not report.errors:
+        try:
+            catalog = load_catalog()
+            catalog.validate_records(Registry([root]))
+            catalog.validate_test_sources(default.parent)
+        except DomainError as exc:
+            report.errors.append(str(exc))
     if not counter.exact:
         print("warning: tokenizer unavailable; token counts are estimates", file=sys.stderr)
     for domain_id, sizes in report.footprints.items():

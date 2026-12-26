@@ -1,0 +1,6 @@
+execution:
+  enabled: true
+  transport: stdio
+  allow: [spice_rc, device_read, device_flash, device_reset, device_erase, device_can_send]
+  evidence_dir: .eng-harness/evidence
+  timeout_seconds: 5

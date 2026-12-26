@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import quote
 
 from eng_harness.adapters.base import BaseLLMAdapter, FinishReason, LLMRequest, LLMResponse
 from eng_harness.core.budget import Usage
@@ -21,12 +22,11 @@ _FINISH: dict[str, FinishReason] = {
 class GeminiAdapter(BaseLLMAdapter):
     default_base_url = "https://generativelanguage.googleapis.com/v1beta"
     default_key_env = "GEMINI_API_KEY"
+    default_key_header = "x-goog-api-key"
+    requires_key = True
 
     def _url(self) -> str:
-        return f"{self.base_url}/models/{self.model}:generateContent"
-
-    def _headers(self, api_key: str | None) -> dict[str, str]:
-        return {"x-goog-api-key": api_key or ""}
+        return f"{self.base_url}/models/{quote(self.model, safe='')}:generateContent"
 
     def _payload(self, request: LLMRequest) -> dict[str, Any]:
         generation: dict[str, Any] = {"maxOutputTokens": request.max_output_tokens}

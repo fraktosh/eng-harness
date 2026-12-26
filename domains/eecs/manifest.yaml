@@ -1,6 +1,6 @@
 id: eecs
 name: Electrical Engineering & Computer Science
-description: Circuits, control, signals, embedded systems, robotics, algorithms.
+description: Circuits, power systems, digital design, signals, control, embedded systems, robotics, algorithms, quantum simulation, and MCP workflows.
 triggers:
   - circuit
   - amplifier
@@ -38,6 +38,65 @@ triggers:
   - time complexity
   - voltage
   - converter
+  - spice
+  - ngspice
+  - ltspice
+  - netlist
+  - power electronics
+  - plecs
+  - power flow
+  - opendss
+  - pypsa
+  - powerfactory
+  - pscad
+  - matpower
+  - pvsyst
+  - battery modeling
+  - verilog
+  - systemverilog
+  - rtl
+  - cocotb
+  - symbiyosys
+  - formal verification
+  - testbench
+  - fpga
+  - vivado
+  - asic
+  - yosys
+  - openroad
+  - timing closure
+  - place and route
+  - pcb
+  - kicad
+  - altium
+  - signal integrity
+  - emc
+  - openems
+  - gerber
+  - s parameters
+  - scikit-rf
+  - digital signal processing
+  - gnu radio
+  - sdr
+  - iq samples
+  - faust
+  - simulink
+  - system identification
+  - model predictive control
+  - control simulation
+  - hardware in the loop
+  - hil
+  - instrument control
+  - pyvisa
+  - serial log
+  - scada
+  - quantum circuit
+  - quantum simulation
+  - qiskit
+  - mcp
+  - model context protocol
+  - pretooluse
+  - posttooluse
 token_budget: 900
 dependencies: []
 skills:
@@ -52,3 +111,43 @@ skills:
   - name: experiment_design
     description: Plan a benchmark or hardware experiment.
     triggers: [experiment, benchmark, evaluate, ablation, test plan, measure, trial]
+  - name: circuit_simulation
+    description: Plan and verify SPICE, converter, and power electronics simulations.
+    triggers: [spice, ngspice, ltspice, netlist, power electronics, plecs]
+    output_schema: verification_report.md
+  - name: power_systems
+    description: Set up and validate grid, renewable, and storage models.
+    triggers: [power flow, opendss, pypsa, powerfactory, pscad, matpower, pvsyst, battery modeling]
+    output_schema: verification_report.md
+  - name: rtl_verification
+    description: Review RTL and plan lint, simulation, and formal checks.
+    triggers: [rtl, verilog, systemverilog, cocotb, symbiyosys, formal verification, testbench]
+    output_schema: verification_report.md
+  - name: digital_implementation
+    description: Plan FPGA and ASIC implementation and review synthesis and timing reports.
+    triggers: [fpga, asic, yosys, vivado, openroad, timing closure, place and route]
+    output_schema: verification_report.md
+  - name: pcb_review
+    description: Review PCB layout, manufacturability, signal integrity, and EMC evidence.
+    triggers: [pcb, kicad, altium, signal integrity, emc, openems, stack up, gerber]
+    output_schema: verification_report.md
+  - name: signal_analysis
+    description: Analyze sampled RF and DSP data and validate offline SDR flowgraphs.
+    triggers: [s parameters, scikit-rf, digital signal processing, gnu radio, sdr, iq samples, faust]
+    output_schema: verification_report.md
+  - name: control_modeling
+    description: Identify and validate plant models and evaluate controllers in simulation.
+    triggers: [simulink, system identification, model predictive control, mpc, control simulation]
+    output_schema: verification_report.md
+  - name: embedded_validation
+    description: Plan firmware, HIL, instrument, and telemetry validation.
+    triggers: [firmware flashing, firmware build, embedded validation, hardware in the loop, hil, instrument control, pyvisa, serial log, scada]
+    output_schema: verification_report.md
+  - name: quantum_simulation
+    description: Validate quantum circuits using ideal and noisy simulators.
+    triggers: [quantum circuit, quantum simulation, qiskit]
+    output_schema: verification_report.md
+  - name: mcp_workflow_review
+    description: Design and review tool boundaries, lifecycle hooks, and evidence for EECS MCP workflows.
+    triggers: [mcp, model context protocol, pretooluse, posttooluse, tool hook, safety interlock, elicitation]
+    output_schema: hook_plan.md

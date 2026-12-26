@@ -10,7 +10,7 @@ from eng_harness.config import Config, ProviderName
 from eng_harness.core.budget import TokenBudgeter, Usage
 from eng_harness.core.cache import DiskCache
 from eng_harness.core.compiler import CompiledPrompt, PromptCompiler
-from eng_harness.core.context import chunk, dedupe
+from eng_harness.core.context import chunk, dedupe, with_context
 from eng_harness.core.router import Router
 from eng_harness.core.tokens import TokenCounter
 from eng_harness.registry import Registry
@@ -83,14 +83,7 @@ class Engine:
         documents = dedupe(context)
         if digest:
             documents = [self._digest(d, limit, budgeter) for d in documents]
-        user = prompt.strip()
-        if documents:
-            sources = "\n".join(
-                f'<source id="S{i}">\n{d}\n</source>' for i, d in enumerate(documents, 1)
-            )
-            user = f"{sources}\n\n{user}"
-
-        request = LLMRequest(compiled.text, user, limit, effort)
+        request = LLMRequest(compiled.text, with_context(prompt, documents), limit, effort)
         response, from_cache = self._complete("response", request, budgeter)
         return RunResult(
             response,
@@ -114,8 +107,14 @@ class Engine:
     def _complete(
         self, namespace: str, request: LLMRequest, budgeter: TokenBudgeter
     ) -> tuple[LLMResponse, bool]:
+        settings = {"api_key_env": None, "base_url": None, "max_output_tokens": None}
+        request_key = asdict(request)
+        if not request.tools:
+            request_key.pop("tools")
         key = DiskCache.key(
-            provider=self._provider, settings=self._settings.model_dump(), request=asdict(request)
+            provider=self._provider,
+            settings=settings | self._settings.model_dump(exclude_none=True),
+            request=request_key,
         )
         if hit := self._cache.get(namespace, key):
             return LLMResponse(**{**hit, "usage": Usage(**hit["usage"])}), True
@@ -123,6 +122,8 @@ class Engine:
             self._adapter = create_adapter(self._provider, self._settings)
         response = self._adapter.complete(request)
         budgeter.record(response.usage)
-        if response.finish_reason == "stop" and response.text:
-            self._cache.put(namespace, key, asdict(response))
+        if response.finish_reason == "stop" and response.text and not response.tool_proposals:
+            cached = asdict(response)
+            cached.pop("tool_proposals")
+            self._cache.put(namespace, key, cached)
         return response, False

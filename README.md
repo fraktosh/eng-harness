@@ -1,12 +1,12 @@
 # eng-harness
 
 An LLM-agnostic command-line harness for engineering research. It reads your question, loads only
-the domain rules and skill that question needs, and tells the model to answer tersely. It works with
-Anthropic, OpenAI, Gemini, and local OpenAI-compatible servers.
+the domain rules and skills the question needs. Native, compatible and custom HTTP profiles share
+the same prompts. An opt-in EECS execution plane verifies simulated results and records evidence.
 
 | Domain | Covers | Skills |
 |---|---|---|
-| `eecs` | circuits, control, signals, embedded, robotics, algorithms | `derivation_check` `paper_to_code` `experiment_design` |
+| `eecs` | circuits, power, digital design, embedded, control, signals, robotics, algorithms, quantum | [EECS workflows](#eecs-workflows) |
 | `che` | thermodynamics, kinetics, transport, process modeling | `literature_synthesis` `derivation_check` `process_model` |
 | `mech` | statics, dynamics, FEA, fluids, tolerancing | `derivation_check` `fea_verification` `experiment_design` |
 | `tex` | LaTeX papers, equations, TikZ/PGFPlots, BibTeX, IEEE/ACM/Nature | `paper_structure` `equation_format` `figure_tikz` `bib_cleanup` |
@@ -41,6 +41,7 @@ eng-harness run --provider local --model qwen3 "..."
 # Add literature (UTF-8 text). --digest condenses each chunk once, then reuses it from cache
 eng-harness run --context paper1.txt --context paper2.txt --digest "Compare the two rate laws"
 
+eng-harness providers          # model API profiles
 eng-harness list               # domains, skills, token footprints
 eng-harness add-domain aero    # scaffold ./domains/aero
 ```
@@ -50,8 +51,45 @@ The answer goes to stdout. The routing decision and the provider's token counts 
 cut off or refused.
 
 Settings live in [`config.yaml`](config.yaml): provider, models, output limit, effort, budgets, cache.
-Provider features that the harness does not model can go in `extra_body` and `extra_headers`.
-Provider terms vary by model; for example, the default `claude-opus-5-6` requires 30-day data retention.
+See [model API profiles](docs/providers.md) for custom endpoints, streaming, cloud authentication,
+gateways and offline prompt export.
+
+## EECS workflows
+
+| Workflow | Skill |
+|---|---|
+| SPICE and power electronics simulation | `circuit_simulation` |
+| Power flow, renewable generation, and storage models | `power_systems` |
+| RTL lint, simulation, and formal checks | `rtl_verification` |
+| FPGA and ASIC synthesis, layout, and timing | `digital_implementation` |
+| PCB layout, signal integrity, and EMC review | `pcb_review` |
+| RF measurements, DSP, and offline SDR analysis | `signal_analysis` |
+| System identification and controller simulation | `control_modeling` |
+| Firmware, hardware-in-the-loop, and bench test planning | `embedded_validation` |
+| Ideal and noisy quantum circuit simulation | `quantum_simulation` |
+| MCP tool boundaries, lifecycle hooks, and audit evidence | `mcp_workflow_review` |
+| Derivation checks, reproducing algorithms, and experiment design | `derivation_check`, `paper_to_code`, `experiment_design` |
+
+```bash
+eng-harness run --dry-run "Design MCP tool hooks for an ngspice netlist"
+eng-harness run --domain eecs --skill rtl_verification --context fifo_spec.md "Plan checks for this FIFO"
+```
+
+These skills compile into model instructions and evidence templates. The separate execution plane
+enforces its own checks independently of what fits in a prompt.
+
+## EECS simulation and evidence
+
+```bash
+eng-harness catalog validate
+eng-harness execute examples/rc-plan.json --config examples/phase1.yaml --execute
+eng-harness evidence verify RUN_ID --config examples/phase1.yaml
+```
+
+Phase 1 supports a bounded RC step-response simulator and an approval-gated fake device. Both
+produce verifiable evidence. See the [execution guide](docs/execution.md) for configuration,
+compatibility, trust boundaries, safety and retention, and the [100-item coverage report](docs/coverage.md)
+for external references and open verification work.
 
 ## How it works
 
@@ -63,17 +101,18 @@ Provider terms vary by model; for example, the default `claude-opus-5-6` require
 3. **Cache.** Finished answers and digests are stored on disk, keyed by a hash of the full request.
    Repeating a run costs nothing; use `--no-cache` for a fresh answer. Entries are plaintext in
    `.eng-harness/cache`, so treat that folder as confidential if your prompts are.
-4. **Call.** One adapter per provider, over plain HTTP.
+4. **Call.** Translate the prompt into the selected provider profile over HTTP.
+5. **Execute.** An explicitly enabled, separate command runs allowlisted simulated plans and verifies results.
 
 ## Token savings
 
-System-prompt tokens over the 12 queries in `benchmarks/queries.yaml`, counted with `o200k_base`:
+System-prompt tokens over the 22 queries in `benchmarks/queries.yaml`, counted with `o200k_base`:
 
 | System prompt | Mean tokens | Routed saves |
 |---|---|---|
-| All domains loaded | 3985 | 84% |
-| Whole matching domain(s) | 1136 | 45% |
-| **Routed** | **625** (550-836) | |
+| All domains loaded | 5206 | 89% |
+| Whole matching domain(s) | 1789 | 67% |
+| **Routed** | **597** (535-836) | |
 
 Reproduce with `python scripts/benchmark.py`. What these numbers do and do not show:
 
@@ -106,6 +145,12 @@ with it. To keep private domains elsewhere, list their parent folder under `doma
 pip install -e ".[dev]"
 pytest && ruff check . && ruff format --check . && mypy
 ```
+
+For an EECS change, also run `eng-harness catalog validate` and regenerate
+`docs/coverage.md` with `eng-harness catalog report > docs/coverage.md`. Link implemented or
+simulated catalog claims to the specific tests that reproduce them. Use `eng-harness catalog validate --previous old-catalog.json`
+when changing a status. Update the evidence and
+compatibility documentation when a runtime boundary changes.
 
 Token counting downloads the `tiktoken` encoding on first use. Offline, counts are estimates and
 `eng-harness list` says so.

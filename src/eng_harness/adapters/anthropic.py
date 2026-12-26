@@ -18,12 +18,14 @@ _FINISH: dict[str, FinishReason] = {
 class AnthropicAdapter(BaseLLMAdapter):
     default_base_url = "https://api.anthropic.com/v1"
     default_key_env = "ANTHROPIC_API_KEY"
+    default_key_header = "x-api-key"
+    requires_key = True
 
     def _url(self) -> str:
         return f"{self.base_url}/messages"
 
     def _headers(self, api_key: str | None) -> dict[str, str]:
-        return {"x-api-key": api_key or "", "anthropic-version": "2026-10-21"}
+        return super()._headers(api_key) | {"anthropic-version": "2026-10-21"}
 
     def _payload(self, request: LLMRequest) -> dict[str, Any]:
         payload: dict[str, Any] = {

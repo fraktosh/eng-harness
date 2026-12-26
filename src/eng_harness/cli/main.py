@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
-from typing import Annotated, cast, get_args
+from typing import Annotated
 
 import typer
 
-from eng_harness.config import Config, ProviderName, load_config
+from eng_harness.cli import execution as execution_cli
+from eng_harness.config import Config, load_config
 from eng_harness.core.compiler import CompiledPrompt
+from eng_harness.core.context import dedupe, with_context
 from eng_harness.core.tokens import ENCODING, TokenCounter
 from eng_harness.engine import Engine
 from eng_harness.errors import ConfigError, HarnessError
@@ -23,6 +26,11 @@ app = typer.Typer(
     add_completion=False,
     pretty_exceptions_enable=False,
 )
+app.add_typer(execution_cli.catalog, name="catalog")
+app.add_typer(execution_cli.evidence, name="evidence")
+app.command("capabilities")(execution_cli.discover)
+app.command("execute")(execution_cli.execute)
+
 ConfigOption = Annotated[Path | None, typer.Option("--config", help="Path to config.yaml.")]
 
 
@@ -50,7 +58,9 @@ def run(
     auto: Annotated[
         bool, typer.Option("--auto", help="Infer domain and skill (default without --domain).")
     ] = False,
-    provider: Annotated[str | None, typer.Option(help=" | ".join(get_args(ProviderName)))] = None,
+    provider: Annotated[
+        str | None, typer.Option(help="Provider profile. See eng-harness providers.")
+    ] = None,
     model: Annotated[str | None, typer.Option(help="Model id for the provider.")] = None,
     context: Annotated[
         list[Path] | None, typer.Option("--context", "-c", help="Text file to include.")
@@ -64,24 +74,34 @@ def run(
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Print the system prompt; call no model.")
     ] = False,
+    export_prompt: Annotated[
+        bool, typer.Option("--export-prompt", help="Output system and user prompts as JSON.")
+    ] = False,
     config_path: ConfigOption = None,
 ) -> None:
     """Answer PROMPT using only the matching domain rules and skills."""
     if auto and (domain or skill):
         raise typer.BadParameter("--auto cannot be combined with --domain or --skill")
-    if provider and provider not in get_args(ProviderName):
-        raise typer.BadParameter(f"unknown provider '{provider}'", param_hint="--provider")
+    if export_prompt and (dry_run or digest):
+        raise typer.BadParameter("--export-prompt cannot be combined with --dry-run or --digest")
     text = sys.stdin.read() if prompt == "-" else prompt
     if not text.strip():
         raise typer.BadParameter("the prompt is empty")
     config = load_config(config_path)
+    if provider and provider not in config.provider_names():
+        raise typer.BadParameter(f"unknown provider '{provider}'", param_hint="--provider")
     if no_cache:
         config.cache.enabled = False
-    engine = Engine(config, _registry(config), cast("ProviderName | None", provider), model)
+    engine = Engine(config, _registry(config), provider, model)
 
-    if dry_run:
+    reason = "stop"
+    if dry_run or export_prompt:
         compiled, budgeter = engine.compile(text, domain, skill or ())
-        typer.echo(compiled.text)
+        if export_prompt:
+            documents = dedupe(_read_context(path) for path in context or ())
+            typer.echo(json.dumps({"system": compiled.text, "user": with_context(text, documents)}))
+        else:
+            typer.echo(compiled.text)
         warnings = tuple(budgeter.warnings)
         _note(f"\n[{_describe(compiled)}]")
     else:
@@ -95,6 +115,7 @@ def run(
             effort,
         )
         compiled, warnings = result.prompt, result.warnings
+        reason = result.response.finish_reason
         typer.echo(result.response.text)
         usage = result.usage
         source = "disk cache" if result.from_cache else result.response.model
@@ -106,10 +127,16 @@ def run(
         _note(f"warning: dropped {dropped} to fit max_system_tokens")
     for warning in warnings:
         _note(f"warning: {warning}")
-    if not dry_run and result.response.finish_reason != "stop":
-        reason = result.response.finish_reason
+    if reason != "stop":
         hint = "; raise --max-output-tokens" if reason == "length" else ""
         raise HarnessError(f"the answer is incomplete (finish reason: {reason}{hint})")
+
+
+@app.command("providers")
+def list_providers(config_path: ConfigOption = None) -> None:
+    """List available model provider profiles."""
+    for name in load_config(config_path).provider_names():
+        typer.echo(name)
 
 
 def _read_context(path: Path) -> str:

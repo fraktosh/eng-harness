@@ -1,0 +1,4375 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.0.0",
+  "mcp_version": "2025-11-25",
+  "sources": {
+    "mcp-tools": {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "relation": "primary",
+      "source_version": "2025-11-25",
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "mcp-elicitation": {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation",
+      "relation": "primary",
+      "source_version": "2025-11-25",
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "mcp-security": {
+      "url": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
+      "relation": "primary",
+      "source_version": "2025-11-25",
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "mcp-sdk": {
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.0",
+      "relation": "repository",
+      "source_version": "1.30.0",
+      "commit": "8c2fa6e",
+      "license": "MIT",
+      "accessed": "2026-12-26"
+    },
+    "claude-hooks": {
+      "url": "https://code.claude.com/docs/en/hooks-guide",
+      "relation": "host-specific",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "ngspice": {
+      "url": "https://ngspice.sourceforge.io/docs.html",
+      "relation": "underlying-tool",
+      "source_version": "47",
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "powermcp": {
+      "url": "https://github.com/Power-Agent/PowerMCP",
+      "relation": "repository",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "opendss": {
+      "url": "https://opendss.epri.com/opendss_documentation.html",
+      "relation": "underlying-tool",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "powerfactory": {
+      "url": "https://www.digsilent.org/en/scripting-and-automation.html",
+      "relation": "underlying-tool",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "pypsa": {
+      "url": "https://github.com/open-energy-transition/pypsa-mcp",
+      "relation": "repository",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "openlane": {
+      "url": "https://github.com/AUCOHL/OpenLane/blob/main/Readme.md",
+      "relation": "underlying-tool",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "silica": {
+      "url": "https://pypi.org/project/silica-eda/",
+      "relation": "publisher",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "kicad": {
+      "url": "https://docs.kicad.org/10.0/en/cli/cli.pdf",
+      "relation": "underlying-tool",
+      "source_version": "10.0",
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "openems": {
+      "url": "https://docs.openems.de/en/latest/concepts/simulation.html",
+      "relation": "underlying-tool",
+      "source_version": "0.37.0",
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "pybamm": {
+      "url": "https://docs.pybamm.org/en/stable/index.html",
+      "relation": "underlying-tool",
+      "source_version": "26.12.1.0",
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "pvsyst": {
+      "url": "https://www.pvsyst.com/help-cli/reference/index.html",
+      "relation": "underlying-tool",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "sitewise": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2025/09/aws-sitewise-mcp-server-modeling/",
+      "relation": "publisher",
+      "source_version": null,
+      "commit": null,
+      "license": null,
+      "accessed": "2026-12-26"
+    },
+    "qiskit": {
+      "url": "https://github.com/Qiskit/mcp-servers",
+      "relation": "repository",
+      "source_version": null,
+      "commit": null,
+      "license": "Apache-2.0",
+      "accessed": "2026-12-26"
+    }
+  },
+  "records": {
+    "1": {
+      "id": 1,
+      "name": "SPICE Circuit Simulation",
+      "category": "skill",
+      "original_claim": "MCP servers expose LTspice or ngspice for netlist creation and simulation.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "ngspice",
+        "mcp-sdk"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "simulated-only",
+      "reason": "Bounded fake RC simulator and versioned netlist. No ngspice or LTspice execution was reproduced.",
+      "skills": [
+        "circuit_simulation"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "spice_rc",
+      "evidence": [
+        "tests/test_phase1.py::test_spice_direct"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+",
+        "mcp==1.30.0"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none or configured loopback MCP",
+      "input_schema": "spice_rc input",
+      "output_schema": "spice_rc output",
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "before_tool",
+        "after_tool",
+        "artifact_creation",
+        "verification_success"
+      ],
+      "known_gaps": [
+        "Bounded fake RC simulator and versioned netlist. No ngspice or LTspice execution was reproduced."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "2": {
+      "id": 2,
+      "name": "Power Flow Analysis",
+      "category": "skill",
+      "original_claim": "OpenDSS MCP offers distribution studies, IEEE feeders and hosting capacity.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "powermcp",
+        "opendss"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "wrapper-available",
+      "reason": "PowerMCP documents OpenDSS. Feeder and hosting-capacity scope were not reproduced.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "PowerMCP documents OpenDSS. Feeder and hosting-capacity scope were not reproduced."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "3": {
+      "id": 3,
+      "name": "PowerFactory Automation",
+      "category": "skill",
+      "original_claim": "A 33-tool server performs load flow, IEC 60909 faults and RMS/EMT simulations.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "powerfactory"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "Vendor scripting exists. The exact wrapper, tool count and study coverage need a pinned source.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Vendor scripting exists. The exact wrapper, tool count and study coverage need a pinned source."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "4": {
+      "id": 4,
+      "name": "PyPSA Energy Modeling",
+      "category": "skill",
+      "original_claim": "PyPSA MCP builds network models and runs power flow and optimization.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "pypsa"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "wrapper-available",
+      "reason": "Publisher documents the wrapper. No model or solver run was reproduced.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Publisher documents the wrapper. No model or solver run was reproduced."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "5": {
+      "id": 5,
+      "name": "PLECS Simulation",
+      "category": "skill",
+      "original_claim": "An MCP wrapper maps XML-RPC or JSON-RPC for loading and simulating PLECS models.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Identify and pin the exact wrapper and confirm RPC parity and licensed simulator access.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Identify and pin the exact wrapper and confirm RPC parity and licensed simulator access."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "6": {
+      "id": 6,
+      "name": "PSCAD Live Control",
+      "category": "skill",
+      "original_claim": "An MCP server places, wires and moves components in a live PSCAD canvas.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "powermcp"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "A PSCAD module is visible. Live edit scope and supported versions were not verified.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "A PSCAD module is visible. Live edit scope and supported versions were not verified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "7": {
+      "id": 7,
+      "name": "Power Electronics Design",
+      "category": "skill",
+      "original_claim": "A 44-tool server handles magnetics, DAB stages, gate drives, thermal and Elmer solvers.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Identify the canonical repository and reconcile the exact advertised tool set.",
+      "skills": [
+        "circuit_simulation"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Identify the canonical repository and reconcile the exact advertised tool set."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "8": {
+      "id": 8,
+      "name": "RTL-to-GDSII Flow",
+      "category": "skill",
+      "original_claim": "AutoEDA or MCP4EDA wraps Yosys/OpenLane for RTL-to-GDSII generation.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "openlane"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "OpenLane documents the ASIC flow. Verify the named MCP wrappers and their supported flow.",
+      "skills": [
+        "digital_implementation"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "OpenLane documents the ASIC flow. Verify the named MCP wrappers and their supported flow."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "9": {
+      "id": 9,
+      "name": "Verilog and SystemVerilog lint and simulation",
+      "category": "skill",
+      "original_claim": "mcp-verilog wraps Icarus and Verilator for HDL lint, compile and simulation.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "silica"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "A separate EDA wrapper is published. Exact mcp-verilog identity and toolchain need pinning.",
+      "skills": [
+        "rtl_verification"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "A separate EDA wrapper is published. Exact mcp-verilog identity and toolchain need pinning."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "10": {
+      "id": 10,
+      "name": "FPGA Synthesis and Implementation",
+      "category": "skill",
+      "original_claim": "fpga-mcp drives Vivado synthesis, implementation, timing closure and bitstream generation.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Confirm the named server, Vivado versions, device licensing and bitstream limits.",
+      "skills": [
+        "digital_implementation"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Confirm the named server, Vivado versions, device licensing and bitstream limits."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "11": {
+      "id": 11,
+      "name": "Formal Verification",
+      "category": "skill",
+      "original_claim": "silica-eda drives formal verification with SymbiYosys, eqy and JasperGold and returns traces.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "silica"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "wrapper-available",
+      "reason": "Publisher documents EDA/formal support. Exact backend coverage and trace semantics need reproduction.",
+      "skills": [
+        "rtl_verification"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Publisher documents EDA/formal support. Exact backend coverage and trace semantics need reproduction."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "12": {
+      "id": 12,
+      "name": "PCB Design Automation",
+      "category": "skill",
+      "original_claim": "KiCad MCP supports schematic, placement, routing, DRC, Gerber and JLCPCB BOM.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "kicad"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "Official KiCad CLI supports outputs and checks. Full claimed MCP editing and BOM scope are unconfirmed.",
+      "skills": [
+        "pcb_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Official KiCad CLI supports outputs and checks. Full claimed MCP editing and BOM scope are unconfirmed."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "13": {
+      "id": 13,
+      "name": "Altium Designer Bridge",
+      "category": "skill",
+      "original_claim": "Altium Windows MCP drives output jobs, footprints, placement, DRC and silkscreen.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Pin a wrapper and verify supported Altium releases and licensing.",
+      "skills": [
+        "pcb_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Pin a wrapper and verify supported Altium releases and licensing."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "14": {
+      "id": 14,
+      "name": "Signal Integrity and EMC",
+      "category": "skill",
+      "original_claim": "openEMS MCP runs EM field simulation and EMC analysis.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "openems"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "The solver is documented. The claimed MCP wrapper and acceptance scope were not verified.",
+      "skills": [
+        "pcb_review",
+        "signal_analysis"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "The solver is documented. The claimed MCP wrapper and acceptance scope were not verified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "15": {
+      "id": 15,
+      "name": "RF and Microwave Engineering",
+      "category": "skill",
+      "original_claim": "MCP tools expose scikit-rf for RF design.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Establish the wrapper and verify supported ports, data formats and operations.",
+      "skills": [
+        "signal_analysis"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Establish the wrapper and verify supported ports, data formats and operations."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "16": {
+      "id": 16,
+      "name": "GNU Radio SDR Flowgraphs",
+      "category": "skill",
+      "original_claim": "Over 80 MCP tools build and run GNU Radio flowgraphs and analyze IQ.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Verify wrapper identity, tool count and limits on hardware or transmissions.",
+      "skills": [
+        "signal_analysis"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Verify wrapper identity, tool count and limits on hardware or transmissions."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "17": {
+      "id": 17,
+      "name": "FAUST DSP Compilation",
+      "category": "skill",
+      "original_claim": "An MCP service compiles FAUST, inspects DSP, manages parameters and executes audio.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Pin the server and separate static inspection from audio execution.",
+      "skills": [
+        "signal_analysis"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Pin the server and separate static inspection from audio execution."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "18": {
+      "id": 18,
+      "name": "Control System Design",
+      "category": "skill",
+      "original_claim": "MATLAB/Simulink MCP supports filter and control-system analysis.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Identify supported products, licenses and wrapper API.",
+      "skills": [
+        "control_modeling"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Identify supported products, licenses and wrapper API."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "19": {
+      "id": 19,
+      "name": "Model Predictive Control",
+      "category": "skill",
+      "original_claim": "do-mpc or GEKKO routines are exposed as MCP design tools.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Find a primary wrapper source and verify which operations are exposed.",
+      "skills": [
+        "control_modeling"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Find a primary wrapper source and verify which operations are exposed."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "20": {
+      "id": 20,
+      "name": "System Identification",
+      "category": "skill",
+      "original_claim": "MCP wraps sysidentpy for identifying models from data.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Find a pinned MCP wrapper with a reproducible identification example.",
+      "skills": [
+        "control_modeling"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Find a pinned MCP wrapper with a reproducible identification example."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "21": {
+      "id": 21,
+      "name": "Battery Modeling",
+      "category": "skill",
+      "original_claim": "PyBaMM MCP supports battery simulation and cycling.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "pybamm"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "PyBaMM documents battery simulation. The MCP wrapper and cycle scope need verification.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "PyBaMM documents battery simulation. The MCP wrapper and cycle scope need verification."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "22": {
+      "id": 22,
+      "name": "Renewable Energy Modeling",
+      "category": "skill",
+      "original_claim": "MCP wraps pvlib and windpowerlib for PV and wind simulation.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Find the exact wrappers and verify input data and dependency requirements.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Find the exact wrappers and verify input data and dependency requirements."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "23": {
+      "id": 23,
+      "name": "PVsyst Headless Workflows",
+      "category": "skill",
+      "original_claim": "pvsyst-cli-mcp handles PV and BESS design, terrain and economics.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "pvsyst"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "PVsyst documents a simulation CLI. Verify the wrapper and each additional feature.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "PVsyst documents a simulation CLI. Verify the wrapper and each additional feature."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "24": {
+      "id": 24,
+      "name": "Embedded Firmware Development",
+      "category": "skill",
+      "original_claim": "Firmware skills expose GCC-ARM, PlatformIO, ESP-IDF and STM32Cube workflows.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake architecture fixture and checks only. No compiler, firmware, SDK or hardware integration.",
+      "skills": [
+        "embedded_validation"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake architecture fixture and checks only. No compiler, firmware, SDK or hardware integration."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "25": {
+      "id": 25,
+      "name": "Firmware Flashing and Debugging",
+      "category": "skill",
+      "original_claim": "brontes-probe-mcp flashes hardware and exposes halt/resume and ITM trace.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake flash operation only. Named server and debug probe behavior remain unverified.",
+      "skills": [
+        "embedded_validation"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake flash operation only. Named server and debug probe behavior remain unverified."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "26": {
+      "id": 26,
+      "name": "Serial and UART Instrument Control",
+      "category": "skill",
+      "original_claim": "Serial Port MCP and NodeMCU MCP provide non-blocking serial operations.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake read-only state serves as test telemetry. No serial or NodeMCU connection or wrapper verification.",
+      "skills": [
+        "embedded_validation"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "read-only",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake read-only state serves as test telemetry. No serial or NodeMCU connection or wrapper verification."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "27": {
+      "id": 27,
+      "name": "GPIB and VISA Instrument Control",
+      "category": "skill",
+      "original_claim": "MCP enables IEEE-488 instrument communication and NI DAQ.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake instrument-style read and lock coverage. No VISA, GPIB, DAQ or claimed wrapper test.",
+      "skills": [
+        "embedded_validation"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "read-only",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake instrument-style read and lock coverage. No VISA, GPIB, DAQ or claimed wrapper test."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "28": {
+      "id": 28,
+      "name": "Hardware-in-the-Loop Automation",
+      "category": "skill",
+      "original_claim": "ai-hil-mcp contains six servers for build, flash, power, serial and CAN.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Host plus fake device exercise approved mutations. Exact server and six-server count unverified.",
+      "skills": [
+        "embedded_validation"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Host plus fake device exercise approved mutations. Exact server and six-server count unverified."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "29": {
+      "id": 29,
+      "name": "Industrial IoT and SCADA",
+      "category": "skill",
+      "original_claim": "SiteWise and Ignition MCP bridge SCADA or PLC systems.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "sitewise"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "wrapper-available",
+      "reason": "AWS documents SiteWise modeling, which does not establish live PLC control or Ignition support.",
+      "skills": [
+        "embedded_validation"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "AWS documents SiteWise modeling, which does not establish live PLC control or Ignition support."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "30": {
+      "id": 30,
+      "name": "Drone Command and Control",
+      "category": "skill",
+      "original_claim": "MAVLink MCP exposes drone commands and telemetry.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "rejected",
+      "reason": "Live actuators and drone control are out of baseline scope. No wrapper validation or dispatch route.",
+      "skills": [
+        "control_modeling",
+        "embedded_validation"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": "physical",
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Live actuators and drone control are out of baseline scope. No wrapper validation or dispatch route."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "31": {
+      "id": 31,
+      "name": "Quantum Circuit Execution",
+      "category": "skill",
+      "original_claim": "Qiskit MCP transpiles and executes circuits on IBM simulators or hardware.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "qiskit"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "wrapper-available",
+      "reason": "Original project documents circuit and runtime servers. Backend-specific Heron execution not reproduced.",
+      "skills": [
+        "quantum_simulation"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Original project documents circuit and runtime servers. Backend-specific Heron execution not reproduced."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "32": {
+      "id": 32,
+      "name": "Quantum-HPC Hybrid Workflows",
+      "category": "skill",
+      "original_claim": "MCP executes CUDA-Q or Quantinuum emulator jobs remotely.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Pin the exact wrapper, backend access and supported emulator configurations.",
+      "skills": [
+        "quantum_simulation"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Pin the exact wrapper, backend access and supported emulator configurations."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "33": {
+      "id": 33,
+      "name": "Neuromorphic and ML Accelerators",
+      "category": "skill",
+      "original_claim": "Agent skills review RTL, triage synthesis and analyze CIM/SNN rooflines.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Locate original skill files and reproduce inputs or reference metrics.",
+      "skills": [
+        "digital_implementation",
+        "rtl_verification"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Locate original skill files and reproduce inputs or reference metrics."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "34": {
+      "id": 34,
+      "name": "PCB Stack-Up Design",
+      "category": "skill",
+      "original_claim": "SK-014 handles stack-up and impedance planning.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Unique skill ID is not sufficient to identify a canonical source.",
+      "skills": [
+        "pcb_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Unique skill ID is not sufficient to identify a canonical source."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "35": {
+      "id": 35,
+      "name": "EMC and Standards Compliance",
+      "category": "skill",
+      "original_claim": "A standards database MCP provides IEC, IEEE and CISPR reference during design.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Confirm identity and licensed availability. A reference alone is not compliance evidence.",
+      "skills": [
+        "pcb_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Confirm identity and licensed availability. A reference alone is not compliance evidence."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "36": {
+      "id": 36,
+      "name": "Component Database Lookup",
+      "category": "skill",
+      "original_claim": "MCP queries electronic specifications and reliability data.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Confirm the data provider, license, provenance and exact server.",
+      "skills": [
+        "pcb_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Confirm the data provider, license, provenance and exact server."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "37": {
+      "id": 37,
+      "name": "Test Equipment Automation",
+      "category": "skill",
+      "original_claim": "PyVISA or InstrumentKit skills orchestrate automated bench tests.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Pin the skill implementation and validate against documented or simulated instrument commands.",
+      "skills": [
+        "embedded_validation",
+        "experiment_design"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Pin the skill implementation and validate against documented or simulated instrument commands."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "38": {
+      "id": 38,
+      "name": "Datasheet Digitisation",
+      "category": "skill",
+      "original_claim": "Power-electronics MCP extracts component parameters from datasheets.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Identify the server and verify extraction accuracy and source rights.",
+      "skills": [
+        "circuit_simulation"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Identify the server and verify extraction accuracy and source rights."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "39": {
+      "id": 39,
+      "name": "Thermal Analysis",
+      "category": "skill",
+      "original_claim": "FreeCAD or electronics MCP runs enclosure and power-stage thermal analysis.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Find the exact solver wrapper and supported thermal workflows.",
+      "skills": [
+        "circuit_simulation"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Find the exact solver wrapper and supported thermal workflows."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "40": {
+      "id": 40,
+      "name": "Grid Static Analysis",
+      "category": "skill",
+      "original_claim": "MCP turns natural language into MATPOWER scripts with pre-checks and feedback.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Verify the original agent and semantic validator. Baseline has no script execution route.",
+      "skills": [
+        "power_systems"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Verify the original agent and semantic validator. Baseline has no script execution route."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "41": {
+      "id": 41,
+      "name": "Internally Enforced Safety Constraints",
+      "category": "steering",
+      "original_claim": "Drive commissioning tools enforce limits internally.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake broker independently enforces identity, policy, image limits and approval. No drive controller.",
+      "skills": [
+        "control_modeling",
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake broker independently enforces identity, policy, image limits and approval. No drive controller."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "42": {
+      "id": 42,
+      "name": "Hardware-Safety-Gated Execution",
+      "category": "steering",
+      "original_claim": "Quantum hardware tools use exact-content authorization tokens.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Exact-call grants are consumed only at a fake device or simulation boundary. No quantum hardware integration.",
+      "skills": [
+        "embedded_validation",
+        "quantum_simulation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Exact-call grants are consumed only at a fake device or simulation boundary. No quantum hardware integration."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "43": {
+      "id": 43,
+      "name": "Deny-by-Default State Changes",
+      "category": "steering",
+      "original_claim": "Flash, reset, erase and CAN sends are denied unless authorized.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "All four fake operations require exact approval independent of the plan.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence",
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "All four fake operations require exact approval independent of the plan."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "44": {
+      "id": 44,
+      "name": "Trust Gate Middleware",
+      "category": "steering",
+      "original_claim": "Trust scores restrict autonomy when data quality is low.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unsupported",
+      "reason": "Phase 1 uses deterministic taint and allowlists. No scored autonomy.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Phase 1 uses deterministic taint and allowlists. No scored autonomy."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "45": {
+      "id": 45,
+      "name": "Real-Time Safety Interlocks",
+      "category": "steering",
+      "original_claim": "Vehicle MCP enforces 12 interlocks including steering rate.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "rejected",
+      "reason": "Physical vehicle control is outside baseline. Exact third-party claim unverified.",
+      "skills": [
+        "control_modeling",
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": "physical",
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Physical vehicle control is outside baseline. Exact third-party claim unverified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "46": {
+      "id": 46,
+      "name": "Hardware-Attested Policy Enforcement",
+      "category": "steering",
+      "original_claim": "cMCP runs Cedar in a TEE and emits signed receipts.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "No verified pinned TEE implementation. Local audit uses unsigned hashes.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No verified pinned TEE implementation. Local audit uses unsigned hashes."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "47": {
+      "id": 47,
+      "name": "Device-Rule Matching",
+      "category": "steering",
+      "original_claim": "Physical USB identity is matched using serial, class, subsystem and path.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Stable fake identity is enforced. Physical USB enumeration and attestation are absent.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Stable fake identity is enforced. Physical USB enumeration and attestation are absent."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "48": {
+      "id": 48,
+      "name": "Pre-Tool Policy Hooks",
+      "category": "steering",
+      "original_claim": "A pre-tool gate blocks or waits when policy is unavailable.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Host policy fails closed, including recheck at fake device boundary.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Host policy fails closed, including recheck at fake device boundary."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "49": {
+      "id": 49,
+      "name": "Confirmation Prompts for Dangerous Commands",
+      "category": "steering",
+      "original_claim": "Victron Venus OS MCP requires confirmation for dangerous commands.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "No Victron integration. Locate its versioned confirmation logic and reproduce before claiming coverage.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No Victron integration. Locate its versioned confirmation logic and reproduce before claiming coverage."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "50": {
+      "id": 50,
+      "name": "Schema Validation",
+      "category": "steering",
+      "original_claim": "Tool args are validated against schema before dispatch.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "mcp-tools",
+        "mcp-sdk"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Trusted input schemas and pinned MCP output schemas are verified independently of annotations.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_spice_direct",
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Trusted input schemas and pinned MCP output schemas are verified independently of annotations."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "51": {
+      "id": 51,
+      "name": "Post-Simulation Verification Gate",
+      "category": "steering",
+      "original_claim": "A PVsyst gate validates simulations before accepting them.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "pvsyst"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "simulated-only",
+      "reason": "RC semantic gate is implemented. No PVsyst result or exact claimed gate was reproduced.",
+      "skills": [
+        "circuit_simulation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "spice_rc",
+      "evidence": [
+        "tests/test_phase1.py::test_spice_direct"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "RC semantic gate is implemented. No PVsyst result or exact claimed gate was reproduced."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "52": {
+      "id": 52,
+      "name": "Static Pre-Checks and Semantic Validation",
+      "category": "steering",
+      "original_claim": "Power-grid agents validate inputs and use dynamic feedback and semantic checks.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Analogous RC input checks and semantic gate only. No grid runner or dynamic feedback loop.",
+      "skills": [
+        "power_systems",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "spice_rc",
+      "evidence": [
+        "tests/test_phase1.py::test_spice_direct"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Analogous RC input checks and semantic gate only. No grid runner or dynamic feedback loop."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "53": {
+      "id": 53,
+      "name": "Command Timeouts and Locks",
+      "category": "steering",
+      "original_claim": "HIL servers use probe locks and timeouts.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Per-fake-device lock and bounded invocation. No physical probe lock.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Per-fake-device lock and bounded invocation. No physical probe lock."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "54": {
+      "id": 54,
+      "name": "Read-Only and Read-Write Modes",
+      "category": "steering",
+      "original_claim": "Energy-management tools distinguish observation and control.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake state query may be allowlisted separately from approval-gated simulated mutations.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "read-only",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake state query may be allowlisted separately from approval-gated simulated mutations."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "55": {
+      "id": 55,
+      "name": "Autonomy Policy Levels",
+      "category": "steering",
+      "original_claim": "Trust-score bands select passive, notification, or human-required modes.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unsupported",
+      "reason": "No trust-score bands or learned privilege.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No trust-score bands or learned privilege."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "56": {
+      "id": 56,
+      "name": "Hardware Attestation and Secure Boot",
+      "category": "steering",
+      "original_claim": "Policy uses MDM, Secure Boot, BitLocker and TPM signals.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unsupported",
+      "reason": "No device attestation, MDM or secure boot integration.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No device attestation, MDM or secure boot integration."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "57": {
+      "id": 57,
+      "name": "Audit Trail and Signed Receipts",
+      "category": "steering",
+      "original_claim": "Decisions log argument names and produce verifiable signed receipts.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Names and hashes recorded with an unsigned hash-chain seal. Signed receipt claim remains unverified.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_evidence_tampering"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Names and hashes recorded with an unsigned hash-chain seal. Signed receipt claim remains unverified."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "58": {
+      "id": 58,
+      "name": "Blocking and Non-Blocking Hook Modes",
+      "category": "steering",
+      "original_claim": "Hooks can deny or operate as telemetry.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Blocking pre-hooks gate dispatch. Observational hooks cannot influence authorization.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_hook_guards"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Blocking pre-hooks gate dispatch. Observational hooks cannot influence authorization."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "59": {
+      "id": 59,
+      "name": "Resource-Scoped Rules",
+      "category": "steering",
+      "original_claim": "Rules match specific devices, paths or subsystems by default deny.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Phase 1 scopes tools, fixed server, fake device and images. Arbitrary path or subsystem policy is unsupported.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence",
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Phase 1 scopes tools, fixed server, fake device and images. Arbitrary path or subsystem policy is unsupported."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "60": {
+      "id": 60,
+      "name": "Inversion of Control",
+      "category": "steering",
+      "original_claim": "The LLM selects a skill and arguments while deterministic code executes it.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Explicit typed plan and deterministic dispatch. Prompt text confers no privilege and cannot auto-dispatch.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Explicit typed plan and deterministic dispatch. Prompt text confers no privilege and cannot auto-dispatch."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "61": {
+      "id": 61,
+      "name": "Explicit Artifact Lists",
+      "category": "steering",
+      "original_claim": "Firmware flashing requires explicit artifact names or IDs.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake flash accepts an exact built-in image digest only.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake flash accepts an exact built-in image digest only."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "62": {
+      "id": 62,
+      "name": "Flash-Before-Read Delay",
+      "category": "steering",
+      "original_claim": "A three-second wait follows flashing before serial read.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Enforced configurable synthetic delay. No three-second or serial reliability claim.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Enforced configurable synthetic delay. No three-second or serial reliability claim."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "63": {
+      "id": 63,
+      "name": "Architecture-Aware Size Checks",
+      "category": "steering",
+      "original_claim": "Build or flash workflows enforce architecture-specific image sizes.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake image marker and architecture capacity validated under lock.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake image marker and architecture capacity validated under lock."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "64": {
+      "id": 64,
+      "name": "MCP Gateway Policy Engine",
+      "category": "steering",
+      "original_claim": "A gateway evaluates allow, deny or redact decisions.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "mcp-security"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Embedded host checks allow and deny. Generic external gateway and arbitrary redact policies are absent.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Embedded host checks allow and deny. Generic external gateway and arbitrary redact policies are absent."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "65": {
+      "id": 65,
+      "name": "Client-Side Pre-Tool Chain",
+      "category": "steering",
+      "original_claim": "Client transforms or blocks before sending tool request.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Trusted hooks run in order and transformations are revalidated.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_hook_guards"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Trusted hooks run in order and transformations are revalidated."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "66": {
+      "id": 66,
+      "name": "Elicitation Protocol Hooks",
+      "category": "steering",
+      "original_claim": "Host hooks can respond programmatically to MCP elicitation.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "mcp-elicitation",
+        "mcp-sdk"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Requests are audited and declined. No automatic approval or secret entry.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_mcp_adversarial_results"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+",
+        "mcp==1.30.0"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none or configured loopback MCP",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Requests are audited and declined. No automatic approval or secret entry."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "67": {
+      "id": 67,
+      "name": "Session-Level Hook Interception",
+      "category": "steering",
+      "original_claim": "Session hooks intercept lifecycle, prompts and tools.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "claude-hooks"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Implemented as local host events. No dependency on Claude Code hooks.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_hook_guards"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Implemented as local host events. No dependency on Claude Code hooks."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "68": {
+      "id": 68,
+      "name": "Tool-Use Reporting",
+      "category": "steering",
+      "original_claim": "Tool-call hooks report telemetry and policy decisions.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Local evidence captures outcomes and decisions. No external telemetry.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_evidence_tampering"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Local evidence captures outcomes and decisions. No external telemetry."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "69": {
+      "id": 69,
+      "name": "Taint Tracking for MCP",
+      "category": "steering",
+      "original_claim": "mcp-cage tracks taint via UserPromptSubmit and PreToolUse.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "claude-hooks",
+        "mcp-security"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Host tags and isolates untrusted inputs and results. Exact mcp-cage database claim is unverified.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Host tags and isolates untrusted inputs and results. Exact mcp-cage database claim is unverified."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "70": {
+      "id": 70,
+      "name": "World-Model Validation",
+      "category": "steering",
+      "original_claim": "world-model-mcp prevalidates edits against constraints and linters.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "No file edit or world-model integration. Find pinned source and constraints.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No file edit or world-model integration. Find pinned source and constraints."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "71": {
+      "id": 71,
+      "name": "PreToolUse Hook",
+      "category": "hook",
+      "original_claim": "A pre-dispatch hook may approve, deny or transform arguments.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "claude-hooks"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Host hook gates and transforms under revalidation. Approval authority remains outside the hook.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_hook_guards"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "before_tool"
+      ],
+      "known_gaps": [
+        "Host hook gates and transforms under revalidation. Approval authority remains outside the hook."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "72": {
+      "id": 72,
+      "name": "PostToolUse Hook",
+      "category": "hook",
+      "original_claim": "After a tool, a hook logs, classifies or routes the result.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "claude-hooks"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Host event and evidence are separate from MCP protocol.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_spice_direct"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "after_tool"
+      ],
+      "known_gaps": [
+        "Host event and evidence are separate from MCP protocol."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "73": {
+      "id": 73,
+      "name": "Session Hook",
+      "category": "hook",
+      "original_claim": "Host session hooks observe start, end, prompts and tool activity.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "claude-hooks"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Explicit lifecycle events on each execution bundle.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_hook_guards"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "session_start",
+        "session_end"
+      ],
+      "known_gaps": [
+        "Explicit lifecycle events on each execution bundle."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "74": {
+      "id": 74,
+      "name": "Elicitation Hook",
+      "category": "hook",
+      "original_claim": "Hooks fire when an MCP request seeks user input.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "mcp-elicitation",
+        "claude-hooks",
+        "mcp-sdk"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Local events record request and refusal without arguments or form values.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_mcp_adversarial_results"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+",
+        "mcp==1.30.0"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none or configured loopback MCP",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "elicitation_request",
+        "elicitation_response"
+      ],
+      "known_gaps": [
+        "Local events record request and refusal without arguments or form values."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "75": {
+      "id": 75,
+      "name": "UserPromptSubmit Hook",
+      "category": "hook",
+      "original_claim": "Prompt submission is used for taint or policy pre-checks.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "claude-hooks"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Execution records a prompt digest and taint. Prompt-only model calls stay isolated.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_policy_and_untrusted_plan"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "user_prompt"
+      ],
+      "known_gaps": [
+        "Execution records a prompt digest and taint. Prompt-only model calls stay isolated."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "76": {
+      "id": 76,
+      "name": "Tool Guard Hook",
+      "category": "hook",
+      "original_claim": "A bundled hook set implements session, guard and transform hooks.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Host-owned equivalents are implemented. Named external bundle unverified.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_hook_guards"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Host-owned equivalents are implemented. Named external bundle unverified."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "77": {
+      "id": 77,
+      "name": "Command Execute Before Hook",
+      "category": "hook",
+      "original_claim": "A host runs a hook before CLI command execution.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unsupported",
+      "reason": "No arbitrary shell or command-execution interface.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No arbitrary shell or command-execution interface."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "78": {
+      "id": 78,
+      "name": "Tool Execute After Hook",
+      "category": "hook",
+      "original_claim": "A hook collects evidence after tool execution.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Host action produces outcome and artifact events without assuming rollback.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_spice_direct"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "after_tool",
+        "artifact_creation"
+      ],
+      "known_gaps": [
+        "Host action produces outcome and artifact events without assuming rollback."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "79": {
+      "id": 79,
+      "name": "Policy Hook",
+      "category": "hook",
+      "original_claim": "A policy hook evaluates device signals before reads or prompt retrieval.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake device identity and policy gate read. No device approval from resource or prompt metadata.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "read-only",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake device identity and policy gate read. No device approval from resource or prompt metadata."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "80": {
+      "id": 80,
+      "name": "Audit Hook",
+      "category": "hook",
+      "original_claim": "Tool calls are logged with argument names.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "implemented",
+      "reason": "Hash-chained log records validated argument names, digests and dispositions.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_spice_direct",
+        "tests/test_phase1.py::test_evidence_tampering"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [
+        "before_tool",
+        "after_tool"
+      ],
+      "known_gaps": [
+        "Hash-chained log records validated argument names, digests and dispositions."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "81": {
+      "id": 81,
+      "name": "Sandbox Device Rule Hook",
+      "category": "hook",
+      "original_claim": "USB device rules select allow, ask or deny.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake broker only. No USB, udev, or physical sandbox claims.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "read-only",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake broker only. No USB, udev, or physical sandbox claims."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "82": {
+      "id": 82,
+      "name": "MCP Tool-Call Hook Layer",
+      "category": "hook",
+      "original_claim": "An MCP wrapper applies pre/post validation and policy.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "mcp-tools",
+        "mcp-sdk"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "implemented",
+      "reason": "Phase 1 host pins the RC schema and version and gates dispatch.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L0",
+      "disposition": "host-enforcement",
+      "implementation": "host-runtime",
+      "evidence": [
+        "tests/test_phase1.py::test_mcp_streamable_http"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [
+        "Python 3.10+",
+        "mcp==1.30.0"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none or configured loopback MCP",
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [
+        "host-allowlist"
+      ],
+      "events": [],
+      "known_gaps": [
+        "Phase 1 host pins the RC schema and version and gates dispatch."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "83": {
+      "id": 83,
+      "name": "Hardware Event Hook",
+      "category": "hook",
+      "original_claim": "brontes-probe-mcp emits debug probe halt/resume and trace events.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Fake lock and dispatch events only. Named tool and hardware events unverified.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "none",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Fake lock and dispatch events only. Named tool and hardware events unverified."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "84": {
+      "id": 84,
+      "name": "Firmware Lifecycle Hook",
+      "category": "hook",
+      "original_claim": "Build/flash servers support pre-flash and post-flash checks.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Before/after fake flash and independent state acceptance, with settling delay.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Before/after fake flash and independent state acceptance, with settling delay."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "85": {
+      "id": 85,
+      "name": "SCADA Tag-Read Hook",
+      "category": "hook",
+      "original_claim": "Ignition MCP exposes read_tag and get_history.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "No verified original wrapper version or industrial connection.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": "read-only",
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No verified original wrapper version or industrial connection."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "86": {
+      "id": 86,
+      "name": "Drone Telemetry Hook",
+      "category": "hook",
+      "original_claim": "MAVLink MCP subscribes to telemetry for command/control.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "rejected",
+      "reason": "No drone control or live telemetry in baseline. Exact wrapper claim remains unverified.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": "physical",
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No drone control or live telemetry in baseline. Exact wrapper claim remains unverified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "87": {
+      "id": 87,
+      "name": "Vehicle CAN Hook",
+      "category": "hook",
+      "original_claim": "MCP-CAN bridges CAN and OBD-II diagnostics.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "simulated-only",
+      "reason": "Synthetic frame codes only. No vehicle signals, protocol frames or diagnostics.",
+      "skills": [
+        "embedded_validation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": "L1",
+      "disposition": "built-in-fake",
+      "implementation": "fake-device",
+      "evidence": [
+        "tests/test_phase1.py::test_device_approval_and_evidence"
+      ],
+      "side_effect": "destructive",
+      "applicability": "simulation-only",
+      "license": "MIT",
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [
+        "fake-u32"
+      ],
+      "dependencies": [
+        "Python 3.10+"
+      ],
+      "credentials": "none for the built-in simulation",
+      "network": "none",
+      "input_schema": "fake-device input by operation",
+      "output_schema": "DeviceState",
+      "policy": [
+        "host-allowlist",
+        "exact-call-approval",
+        "independent-fake-device-interlock"
+      ],
+      "events": [
+        "device_event"
+      ],
+      "known_gaps": [
+        "Synthetic frame codes only. No vehicle signals, protocol frames or diagnostics."
+      ],
+      "security_concerns": [
+        "untrusted metadata and results are not authorization"
+      ]
+    },
+    "88": {
+      "id": 88,
+      "name": "Quantum Execution Hook",
+      "category": "hook",
+      "original_claim": "Quantum MCP exposes execution primitives as discoverable tools.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "qiskit"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "wrapper-available",
+      "reason": "Qiskit Runtime publisher documents exposed primitives. No quantum execution integration.",
+      "skills": [
+        "quantum_simulation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Qiskit Runtime publisher documents exposed primitives. No quantum execution integration."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "89": {
+      "id": 89,
+      "name": "Grid Simulation Hook",
+      "category": "hook",
+      "original_claim": "OpenDSS or PyPSA MCP returns structured grid simulation output.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "powermcp",
+        "pypsa"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "wrapper-available",
+      "reason": "Wrappers documented. No output schema or lifecycle behavior reproduced here.",
+      "skills": [
+        "power_systems",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Wrappers documented. No output schema or lifecycle behavior reproduced here."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "90": {
+      "id": 90,
+      "name": "PCB DRC Hook",
+      "category": "hook",
+      "original_claim": "Altium or KiCad MCP triggers DRC after layout edits.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "kicad"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "KiCad CLI documents DRC. Automatic post-edit hooks need a verified wrapper.",
+      "skills": [
+        "pcb_review",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "KiCad CLI documents DRC. Automatic post-edit hooks need a verified wrapper."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "91": {
+      "id": 91,
+      "name": "RTL Review Hook",
+      "category": "hook",
+      "original_claim": "mcp-rtl-review flags reset and width errors.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "No pinned implementation or RTL run.",
+      "skills": [
+        "rtl_verification",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No pinned implementation or RTL run."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "92": {
+      "id": 92,
+      "name": "Synthesis Triage Hook",
+      "category": "hook",
+      "original_claim": "A skill reviews synthesized cell counts, hierarchy and warnings.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "openlane"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "Underlying flow is documented. No exact triage skill verified.",
+      "skills": [
+        "digital_implementation",
+        "rtl_verification",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Underlying flow is documented. No exact triage skill verified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "93": {
+      "id": 93,
+      "name": "Cocotb Testbench Hook",
+      "category": "hook",
+      "original_claim": "mcp-cocotb runs testbenches and outputs assertions.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "silica"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "A different wrapper documents cocotb. Exact named implementation and output remain unverified.",
+      "skills": [
+        "rtl_verification",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "A different wrapper documents cocotb. Exact named implementation and output remain unverified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "94": {
+      "id": 94,
+      "name": "OpenROAD Place-and-Route Hook",
+      "category": "hook",
+      "original_claim": "mcp-openroad exposes floorplan, place and route, Linux-first.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "openlane"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "Underlying OpenROAD use is verified through OpenLane. Named hook and platform scope unverified.",
+      "skills": [
+        "digital_implementation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Underlying OpenROAD use is verified through OpenLane. Named hook and platform scope unverified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "95": {
+      "id": 95,
+      "name": "Kernel Roofline Hook",
+      "category": "hook",
+      "original_claim": "Agent skills collect Triton or CUDA kernel benchmarks for rooflines.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Identify a pinned benchmark skill and independent performance reference.",
+      "skills": [
+        "signal_analysis",
+        "experiment_design",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Identify a pinned benchmark skill and independent performance reference."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "96": {
+      "id": 96,
+      "name": "ASIC Flow Operator Hook",
+      "category": "hook",
+      "original_claim": "A tool orchestrates RTL review, simulate, synthesize and P&R.",
+      "original_claim_verification": "partial-primary-source",
+      "sources": [
+        "openlane"
+      ],
+      "last_verified": "2026-12-26",
+      "status": "unverified",
+      "reason": "Underlying flow exists. No wrapper orchestration tested in baseline.",
+      "skills": [
+        "digital_implementation",
+        "rtl_verification",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "external-reference",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Underlying flow exists. No wrapper orchestration tested in baseline."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "97": {
+      "id": 97,
+      "name": "Datasheet Digitisation Hook",
+      "category": "hook",
+      "original_claim": "Power electronics MCP integrates datasheet parsing.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Exact wrapper and extraction validation remain unverified.",
+      "skills": [
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Exact wrapper and extraction validation remain unverified."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "98": {
+      "id": 98,
+      "name": "Thermal Solver Hook",
+      "category": "hook",
+      "original_claim": "MCP connects to Elmer thermal solvers for power-stage cooling.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "No source for the precise hook or simulator validation.",
+      "skills": [
+        "circuit_simulation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No source for the precise hook or simulator validation."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "99": {
+      "id": 99,
+      "name": "Field-Solver Hook",
+      "category": "hook",
+      "original_claim": "MCP triggers PEEC, FastHenry or FastCap parasitic extraction.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "Confirm the exact server and supported numerical output.",
+      "skills": [
+        "circuit_simulation",
+        "pcb_review",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "Confirm the exact server and supported numerical output."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    },
+    "100": {
+      "id": 100,
+      "name": "Knowledge-Base Root Hook",
+      "category": "hook",
+      "original_claim": "Power-electronics MCP loads material and recipes from a --kb root.",
+      "original_claim_verification": "unverified",
+      "sources": [],
+      "last_verified": null,
+      "status": "unverified",
+      "reason": "No pinned wrapper or trusted knowledge-root integration.",
+      "skills": [
+        "circuit_simulation",
+        "mcp_workflow_review"
+      ],
+      "verification_level": null,
+      "disposition": "deferred-or-out-of-scope",
+      "implementation": null,
+      "evidence": [],
+      "side_effect": null,
+      "applicability": "external-unreproduced",
+      "license": null,
+      "maintenance": null,
+      "platforms": [],
+      "architectures": [],
+      "dependencies": [],
+      "credentials": null,
+      "network": null,
+      "input_schema": null,
+      "output_schema": null,
+      "policy": [],
+      "events": [],
+      "known_gaps": [
+        "No pinned wrapper or trusted knowledge-root integration."
+      ],
+      "security_concerns": [
+        "third-party runtime and permissions not assessed"
+      ]
+    }
+  }
+}
