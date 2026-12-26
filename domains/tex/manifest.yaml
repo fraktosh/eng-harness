@@ -1,0 +1,39 @@
+id: tex
+name: LaTeX & Technical Typesetting
+description: Paper structure, equations, TikZ/PGFPlots, BibTeX, publisher templates.
+triggers:
+  - latex
+  - tikz
+  - pgfplots
+  - bibtex
+  - biblatex
+  - bibliography
+  - beamer
+  - overleaf
+  - siunitx
+  - booktabs
+  - ieeetran
+  - acmart
+  - ieee template
+  - acm template
+  - nature template
+  - camera ready
+  - cleveref
+token_budget: 900
+dependencies: []
+cross_cutting: true    # typesetting accompanies a subject domain instead of competing with it
+skills:
+  - name: paper_structure
+    description: Structure or restructure a paper for a given venue.
+    triggers: [paper, structure, outline, abstract, template, section, manuscript, camera ready]
+    output_schema: paper_skeleton.tex
+  - name: equation_format
+    description: Typeset and clean up equations, symbols, and units.
+    triggers: [equation, align, math, symbol, notation, units, matrix, typeset]
+  - name: figure_tikz
+    description: Produce TikZ diagrams and PGFPlots charts.
+    triggers: [tikz, pgfplots, figure, plot, diagram, block diagram, chart, schematic]
+  - name: bib_cleanup
+    description: Repair and normalize a bibliography file.
+    triggers: [bibtex, biblatex, bibliography, bib, reference, citation, cite, doi]
+    output_schema: bib_report.md

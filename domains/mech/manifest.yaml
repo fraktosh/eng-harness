@@ -1,0 +1,50 @@
+id: mech
+name: Mechanical Engineering
+description: Statics, dynamics, finite elements, fluid mechanics, CAD and tolerancing.
+triggers:
+  - statics
+  - free body
+  - beam
+  - truss
+  - bending
+  - buckling
+  - stress
+  - strain
+  - fatigue
+  - fracture
+  - vibration
+  - modal analysis
+  - rigid body
+  - linkage
+  - gear
+  - bearing
+  - shaft
+  - finite element
+  - fea
+  - mesh
+  - fluid mechanics
+  - cfd
+  - turbulence
+  - pipe flow
+  - airfoil
+  - pump
+  - cad
+  - tolerance
+  - tolerancing stack
+  - gd&t
+  - machining
+  - bolted joint
+token_budget: 900
+dependencies: []
+skills:
+  - name: derivation_check
+    description: Verify a statics, dynamics, stress, or flow derivation.
+    triggers: [verify, check, derive, derivation, prove, show that, hand calculation]
+    output_schema: check_table.md
+  - name: fea_verification
+    description: Plan or audit an FEA/CFD model and its convergence.
+    triggers: [fea, finite element, mesh, convergence, cfd, simulate, simulation, boundary condition]
+    output_schema: model_audit.md
+  - name: experiment_design
+    description: Plan a mechanical test with an uncertainty budget.
+    triggers: [experiment, test plan, measure, strain gauge, wind tunnel, uncertainty, doe]

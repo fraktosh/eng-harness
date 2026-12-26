@@ -1,0 +1,54 @@
+id: eecs
+name: Electrical Engineering & Computer Science
+description: Circuits, control, signals, embedded systems, robotics, algorithms.
+triggers:
+  - circuit
+  - amplifier
+  - op amp
+  - transistor
+  - mosfet
+  - filter
+  - transfer function
+  - control system
+  - controller
+  - control law
+  - feedback
+  - closed loop
+  - pid
+  - lqr
+  - mpc
+  - kalman
+  - lyapunov
+  - stability
+  - state space
+  - signal
+  - fourier
+  - fft
+  - sampling rate
+  - embedded
+  - firmware
+  - microcontroller
+  - real time
+  - rtos
+  - robot
+  - ros
+  - slam
+  - path planning
+  - algorithm
+  - time complexity
+  - voltage
+  - converter
+token_budget: 900
+dependencies: []
+skills:
+  - name: derivation_check
+    description: Verify a derivation or stability claim step by step.
+    triggers: [verify, check, prove, proof, derive, derivation, show that, stability, stable]
+    output_schema: check_table.md
+  - name: paper_to_code
+    description: Turn a paper's algorithm into tested code.
+    triggers: [implement, implementation, code, reproduce, paper to code, pseudocode, python, c++]
+    output_schema: code_plan.md
+  - name: experiment_design
+    description: Plan a benchmark or hardware experiment.
+    triggers: [experiment, benchmark, evaluate, ablation, test plan, measure, trial]

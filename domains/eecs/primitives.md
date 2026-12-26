@@ -1,0 +1,11 @@
+- SI; ω=2πf in rad/s; state peak or RMS. dB: 20log|V|, 10log P.
+- Passive sign: current enters + terminal; p=vi>0 absorbs.
+- H(s): zero ICs. Fourier: 1/2π in the inverse. Sampling fs>2B.
+- Negative feedback: L=GH, T=G/(1+L). Nyquist: Z=N+P, N=clockwise encirclements of -1. Margins mislead if L is unstable or has several crossovers.
+- Stable: CT Re(p)<0; DT |z|<1. Check pole-zero cancellations.
+- ẋ=Ax+Bu. Lyapunov: V>0, V̇<0 gives AS; V̇≤0 needs LaSalle (autonomous) or Barbalat. Global needs V radially unbounded.
+- Ideal op-amp (v+=v-) needs negative feedback, no saturation.
+- Frames right-handed; T_ab maps b-coordinates to a. State quaternion order (ROS: xyzw). Wrap angle errors.
+- Digital control: state discretization and Ts; include compute and ZOH delay (Ts/2).
+- Embedded: state clock, word length, WCET. RM bound n(2^(1/n)-1) is sufficient, not necessary.
+- O(): worst case unless stated; define n.

@@ -1,0 +1,50 @@
+id: che
+name: Chemical Engineering
+description: Thermodynamics, reaction kinetics, transport phenomena, process modeling.
+triggers:
+  - thermodynamics
+  - equation of state
+  - fugacity
+  - activity coefficient
+  - vapor liquid equilibrium
+  - vle
+  - distillation
+  - absorption column
+  - reaction kinetics
+  - kinetics
+  - rate law
+  - arrhenius
+  - catalyst
+  - reactor
+  - cstr
+  - pfr
+  - packed bed
+  - fluidized bed
+  - mass transfer
+  - heat transfer
+  - heat exchanger
+  - fouling
+  - diffusion
+  - transport phenomena
+  - mass balance
+  - energy balance
+  - process model
+  - flowsheet
+  - aspen
+  - chemical process
+  - membrane separation
+  - polymerization
+token_budget: 900
+dependencies: []
+skills:
+  - name: literature_synthesis
+    description: Compare models, correlations, or data across sources.
+    triggers: [compare, comparison, literature, review, survey, models, correlation, state of the art]
+    output_schema: comparison_matrix.md
+  - name: derivation_check
+    description: Verify balances, rate laws, and design equations.
+    triggers: [verify, check, derive, derivation, prove, show that]
+    output_schema: check_table.md
+  - name: process_model
+    description: Build a solvable process or reactor model.
+    triggers: [simulate, simulation, size, sizing, design, optimize, flowsheet, solve]

@@ -1,0 +1,9 @@
+- Output compilable LaTeX only; list required packages once. Load hyperref late, cleveref after it. Do not add packages the class already loads.
+- Displays: equation, align, or \[ \]; never $$ or eqnarray. No blank line before a display. Punctuate it as part of the sentence.
+- Variables italic; units, labels, and operators upright: \mathrm, \operatorname, x_{\mathrm{max}}. Vectors \mathbf or \bm, one style throughout.
+- siunitx v3: \qty{3.2}{\mega\pascal}, \unit, \num; \SI is v2.
+- \label after \caption. Prefix sec: eq: fig: tab:. Use ~\cref or ~\ref, \eqref.
+- Tables: booktabs, no vertical rules, caption above. Figures: vector PDF, caption below, \linewidth or \columnwidth, readable at final size.
+- Classes: IEEEtran + IEEEtran.bst (no caption/subcaption restyling); acmart + ACM-Reference-Format; sn-jnl for Springer Nature. Never change margins, fonts, or spacing.
+- Escape % & _ # $ in text. Use -- for ranges, ~ before \cite.
+- Never invent a citation or bib field.

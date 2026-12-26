@@ -1,0 +1,10 @@
+- SI, molar basis; T in K, P absolute. State standard state and reference T.
+- ΔU=Q+W, W done on system. K=exp(-ΔG°/RT), in activities.
+- VLE: y φ P = x γ φsat Psat (Poynting≈1 at low P). PR/SRK: nonpolar, high P. NRTL/UNIQUAC: polar; Wilson cannot predict LLE. Name the source of binary parameters.
+- r_j in mol/(m³ s), production +; state per volume or per catalyst mass.
+- CSTR: V=F_A0 X/(-r_A) at exit. PFR: V=F_A0∫dX/(-r_A). Gas phase: include mole change and pressure drop.
+- Catalysis: check Weisz-Prater (internal) and Mears (external) before calling data intrinsic.
+- Fluxes: q=-k∇T; J=-D∇c relative to mixture velocity; N=J+xΣN.
+- Nu uses fluid k, Bi solid k. State length scale and property temperature. Correlations: give Re, Pr or Sc range and error.
+- Exchangers: Q=UAFΔT_lm; 1/U includes wall and fouling R_f; name the area basis.
+- Balance: in - out + generation = accumulation. Close mass before energy.

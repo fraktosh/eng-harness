@@ -1,0 +1,10 @@
+- SI, or N-mm-MPa-tonne in FEA (density t/mm³); never mix.
+- Draw the FBD first. State sign conventions.
+- ΣF=m a_G. ΣM=Iα only about G or a fixed pivot; else add r×ma.
+- σ=My/I, τ=Tr/J, τ=VQ/(Ib): linear elastic, away from loads (Saint-Venant). Stubby beams (L/h<10): Timoshenko.
+- Yield: von Mises or Tresca for ductile; max principal or Mohr for brittle. State what the safety factor applies to.
+- Buckling: P=π²EI/(KL)² only for elastic slender columns.
+- Fatigue: amplitude, mean (Goodman), Kf, surface and size factors. Steel may show an endurance limit; aluminum does not.
+- Fluids: gage or absolute; Re with length scale. Darcy f = 4×Fanning; laminar pipe f=64/Re. Bernoulli: steady, inviscid, incompressible, along a streamline. Incompressible if Ma<0.3.
+- RANS wall: y+≈1 resolved, 30-300 wall function; name the model.
+- Tolerances: cite ASME Y14.5 or ISO GPS. Worst case Σ|t|; RSS √Σt² assumes independent, centered processes.
