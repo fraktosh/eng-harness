@@ -1,0 +1,10 @@
+{
+  "capability": "spice_rc",
+  "arguments": {
+    "voltage_v": 5.0,
+    "resistance_ohm": 1000.0,
+    "capacitance_f": 0.000001,
+    "time_constants": 1.0,
+    "steps": 1000
+  }
+}

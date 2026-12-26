@@ -3,13 +3,20 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 
 from eng_harness.core.tokens import TokenCounter
 
 CHUNK_TOKENS = 1500
 #: Shorter paragraphs (headings, table rows, code) may legitimately repeat.
 _MIN_DEDUPE_CHARS = 200
+
+
+def with_context(prompt: str, documents: Sequence[str]) -> str:
+    if not documents:
+        return prompt.strip()
+    sources = "\n".join(f'<source id="S{i}">\n{d}\n</source>' for i, d in enumerate(documents, 1))
+    return f"{sources}\n\n{prompt.strip()}"
 
 
 def dedupe(documents: Iterable[str]) -> list[str]:

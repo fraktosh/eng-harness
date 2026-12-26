@@ -12,3 +12,13 @@
 - { prompt: "Clean up this BibTeX file and fix every citation", domains: [tex], skills: [bib_cleanup] }
 - { prompt: "Draw a TikZ block diagram of the sensor fusion pipeline", domains: [tex], skills: [figure_tikz] }
 - { prompt: "Typeset the CSTR energy balance equation in LaTeX", domains: [che, tex], skills: [equation_format] }
+- { prompt: "Set up an ngspice transient run for a buck converter netlist", domains: [eecs], skills: [circuit_simulation] }
+- { prompt: "Run a power flow study for a feeder in OpenDSS", domains: [eecs], skills: [power_systems] }
+- { prompt: "Review a cocotb testbench for reset and backpressure on this Verilog FIFO", domains: [eecs], skills: [rtl_verification] }
+- { prompt: "Compare Vivado FPGA timing closure across two builds", domains: [eecs], skills: [digital_implementation] }
+- { prompt: "Review a KiCad PCB stack-up and return paths before fabrication", domains: [eecs], skills: [pcb_review] }
+- { prompt: "Analyze saved IQ samples from a GNU Radio flowgraph for aliasing", domains: [eecs], skills: [signal_analysis] }
+- { prompt: "Use system identification to fit a plant model for model predictive control", domains: [eecs], skills: [control_modeling] }
+- { prompt: "Plan firmware flashing checks and serial log capture for a hardware-in-the-loop fixture", domains: [eecs], skills: [embedded_validation] }
+- { prompt: "Compare ideal and noisy Qiskit results for a Bell-state quantum circuit", domains: [eecs], skills: [quantum_simulation] }
+- { prompt: "Design MCP tool hooks for an ngspice netlist", domains: [eecs], skills: [mcp_workflow_review, circuit_simulation] }
