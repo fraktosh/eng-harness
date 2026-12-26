@@ -14,6 +14,16 @@ from eng_harness.errors import DomainError, HarnessError
 from eng_harness.models import MAX_SKILLS, PRIMITIVES_CAP, SCHEMA_CAP, SKILL_CAP, Manifest
 from eng_harness.registry import Domain, Registry, load_manifest
 
+#: Files that operating systems, not authors, put next to real ones: macOS AppleDouble
+#: (``._name``, written on non-native volumes such as exFAT) and Windows thumbnails.
+_JUNK_NAMES = frozenset({".ds_store", "thumbs.db", "desktop.ini"})
+
+
+def is_junk(path: Path) -> bool:
+    """True for filesystem metadata that must never count as domain content."""
+    name = path.name
+    return name.startswith("._") or name.lower() in _JUNK_NAMES
+
 
 @dataclass
 class Footprint:
@@ -84,7 +94,7 @@ def _check_files(domain: Domain) -> list[str]:
         "schemas": {s.output_schema for s in manifest.skills if s.output_schema},
     }
     for subfolder, listed in expected.items():
-        present = {p.name for p in (folder / subfolder).glob("*") if p.is_file()}
+        present = {p.name for p in (folder / subfolder).glob("*") if p.is_file() and not is_junk(p)}
         errors += [
             f"{folder.name}: {subfolder}/{name} is not referenced in manifest.yaml"
             for name in sorted(present - listed)

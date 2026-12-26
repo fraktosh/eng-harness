@@ -162,9 +162,11 @@ class MCPClient:
                 env={"PYTHONPATH": os.pathsep.join(paths), "PYTHONDONTWRITEBYTECODE": "1"},
             )
             with open(os.devnull, "w", encoding="utf-8") as server_log:
-                async with stdio_client(server, errlog=server_log) as (read, write):
-                    async with session(read, write) as client:
-                        yield client
+                async with (
+                    stdio_client(server, errlog=server_log) as (read, write),
+                    session(read, write) as client,
+                ):
+                    yield client
 
     async def _discover(self, client: ClientSession) -> str:
         expected = capability("spice_rc")

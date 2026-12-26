@@ -65,9 +65,9 @@ class Entry(Contract):
     disposition: str
     implementation: str | None
     evidence: list[str]
-    side_effect: Literal[
-        "none", "read-only", "additive", "destructive", "physical", "irreversible"
-    ] | None
+    side_effect: (
+        Literal["none", "read-only", "additive", "destructive", "physical", "irreversible"] | None
+    )
     applicability: str
     license: str | None
     maintenance: str | None

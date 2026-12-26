@@ -38,6 +38,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# macOS writes AppleDouble "._name" files onto non-native volumes; they are binary metadata.
+extend-exclude = ["._*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
