@@ -1,0 +1,4 @@
+# Merge into your existing Codex MCP configuration and substitute the server command and args.
+[mcp_servers.engineering]
+command = "eng-harness"
+args = ["compact-mcp", "--", "python", "-m", "eng_harness.execution.mcp_server"]

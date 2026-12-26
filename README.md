@@ -1,8 +1,7 @@
 # eng-harness
 
-An LLM-agnostic command-line harness for engineering research. It reads your question, loads only
-the domain rules and skills the question needs. Native, compatible and custom HTTP profiles share
-the same prompts. An opt-in EECS execution plane verifies simulated results and records evidence.
+Reduce the terminal and MCP output your coding agent reads, without model calls. The same CLI
+also routes engineering research prompts and runs opt-in EECS simulations with evidence.
 
 | Domain | Covers | Skills |
 |---|---|---|
@@ -53,6 +52,13 @@ cut off or refused.
 Settings live in [`config.yaml`](config.yaml): provider, models, output limit, effort, budgets, cache.
 See [model API profiles](docs/providers.md) for custom endpoints, streaming, cloud authentication,
 gateways and offline prompt export.
+
+## Automatic tool-output compaction
+
+Use `eng-harness compact -- COMMAND` to reduce a command's output, or put the generated terminal
+wrappers on PATH for automatic filtering. To compact MCP results, wrap the existing stdio server
+with `eng-harness compact-mcp -- SERVER`. The [setup guide](docs/compaction.md) includes terminal,
+Codex and Claude Code examples and a benchmark for tool-output savings.
 
 ## EECS workflows
 

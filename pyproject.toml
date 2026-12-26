@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "eng-harness"
 version = "0.1.0"
-description = "LLM-agnostic engineering research harness that loads only the domain rules a query needs."
+description = "Compact terminal and MCP output for your coding agent, with optional engineering workflows."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
