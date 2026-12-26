@@ -15,15 +15,21 @@ model calls.
 
 ## Install
 
-Requires Python 3.10+.
+Requires Python 3.10+. The analog and KiCad paths drive two external programs, `ngspice` and
+`kicad-cli`; `eng-harness doctor` finds them and prints the install command for your platform.
 
 ```bash
 git clone https://github.com/koustav286/eng-harness && cd eng-harness
 pip install -e .
-export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY, GEMINI_API_KEY; local servers need none
+eng-harness doctor               # is ngspice here? is kicad-cli here? how to fix it
+eng-harness doctor --install     # install a missing tool with the platform package manager
 ```
 
-In PowerShell, use `$env:ANTHROPIC_API_KEY = "..."`.
+**Model credentials are not configuration.** The harness runs inside your agent and uses the
+credential that agent already holds: `rtk-proxy`, Claude Code, Codex and friends terminate the
+provider connection, so nothing here asks for an API key, stores one, or writes one into
+`config.yaml`. There is no key to paste and none to rotate. `eng-harness run --export-prompt`
+works with no account at all. The KiCad and ngspice paths never touch the network.
 
 ## Use
 
@@ -53,8 +59,54 @@ The answer goes to stdout. The routing decision and the provider's token counts 
 cut off or refused.
 
 Settings live in [`config.yaml`](config.yaml): provider, models, output limit, effort, budgets, cache.
-See [model API profiles](docs/providers.md) for custom endpoints, streaming, cloud authentication,
-gateways and offline prompt export.
+See [model API profiles](docs/providers.md) for custom endpoints, streaming, gateways and offline
+prompt export. A profile names an environment variable, never a secret, and the default profile
+expects the credential to arrive from the agent the harness runs inside.
+
+## Analog circuits: simulate, then prove
+
+The circuit core drives a real ngspice binary. A deck is untrusted input, so it is validated
+against an allowlist before anything runs: no `.include`, no `.lib`, no `.control` block, no
+`!` shell escape, no `system()`, with byte and device counts bounded.
+
+```bash
+eng-harness doctor                                   # is ngspice here, and how to install it
+eng-harness spice families                           # topologies with closed-form checks
+eng-harness spice design rc_lowpass --param r=1k --param c=100n
+eng-harness spice check my.cir                       # validate a deck, run nothing
+eng-harness spice run my.cir --keep                  # simulate, keep deck, log and raw file
+```
+
+`spice design` synthesizes the netlist from the component values, runs ngspice, parses the
+`.raw` plot (binary or ASCII), and compares the measurement with the textbook formula for that
+topology. The expected value is computed in Rust, independently of the simulator, so a
+disagreeing run exits non-zero instead of being reported as a success.
+
+| Family | Check |
+|---|---|
+| `rc_lowpass` | corner frequency against `1/(2πRC)` |
+| `resistor_divider` | output voltage against `Vin·R2/(R1+R2)` |
+| `inverting_amp` | gain against `-Rf/Rin` |
+| `sallen_key` | `f0` and the gain at `f0` against `Q` |
+
+## KiCad: no invented parts
+
+Language models invent plausible-looking symbols and footprints. This build refuses them.
+Every `lib_id` and every `Footprint` property is resolved against the KiCad libraries actually
+installed on the machine. Anything that is not there is an error, and the only help offered is a
+nearest match from the real index — the harness never makes a part up.
+
+```bash
+eng-harness kicad check board.kicad_sch      # unknown symbol/footprint, duplicate refs, empty values
+eng-harness kicad symbols "op amp" -n 20     # search the installed symbol libraries
+eng-harness kicad footprints SOT-23 -n 20
+eng-harness kicad erc project.kicad_pro      # via kicad-cli
+eng-harness kicad drc board.kicad_pcb
+eng-harness kicad netlist board.kicad_sch --format spice
+```
+
+`kicad check` exits non-zero on a fabricated part, so a generated schematic cannot be reviewed
+as if it were buildable.
 
 ## Automatic tool-output compaction
 
@@ -154,6 +206,10 @@ with it. To keep private domains elsewhere, list their parent folder under `doma
 pip install -e ".[dev]"
 pytest && ruff check . && ruff format --check . && mypy
 ```
+
+The simulator and library tests skip themselves when `ngspice` or `kicad-cli` is absent, so the
+suite passes on a bare machine and proves more where the tools are installed. CI installs
+`ngspice`, so the analog path is exercised on every push.
 
 For an EECS change, also run `eng-harness catalog validate` and regenerate
 `docs/coverage.md` with `eng-harness catalog report > docs/coverage.md`. Link implemented or

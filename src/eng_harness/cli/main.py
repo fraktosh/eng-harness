@@ -9,6 +9,7 @@ from typing import Annotated
 
 import typer
 
+from eng_harness.cli import circuits as circuits_cli
 from eng_harness.cli import compaction as compaction_cli
 from eng_harness.cli import execution as execution_cli
 from eng_harness.config import Config, load_config
@@ -31,6 +32,9 @@ app.add_typer(execution_cli.catalog, name="catalog")
 app.add_typer(execution_cli.evidence, name="evidence")
 app.command("capabilities")(execution_cli.discover)
 app.command("execute")(execution_cli.execute)
+app.add_typer(circuits_cli.spice_app, name="spice")
+app.add_typer(circuits_cli.kicad_app, name="kicad")
+app.command("doctor")(circuits_cli.doctor)
 app.command("compact")(compaction_cli.terminal)
 app.command("compact-mcp")(compaction_cli.proxy)
 app.command("compact-hook")(compaction_cli.claude_hook)

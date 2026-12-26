@@ -1,5 +1,12 @@
 # Model providers and gateways
 
+Credentials are the agent's, not this tool's. When the harness runs inside an agent that
+already terminates the provider connection (`rtk-proxy`, Claude Code, Codex, a gateway), that
+agent holds the credential and this tool never sees it: there is no key flag, no key prompt, and
+no key field in `config.yaml`. Each profile names an environment variable with `api_key_env` only
+when the deployment has one, and a profile without it sends no credential at all, which is what a
+local server or an authenticated gateway wants. Nothing here writes a secret to disk.
+
 ```bash
 eng-harness providers
 eng-harness run --provider openrouter --model vendor/model-id "Verify the RC step response"
