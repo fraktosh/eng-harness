@@ -167,8 +167,14 @@ eng-harness parts mcp          # serve the catalog over MCP on stdio
 
 Credentials are the agent's: `DIGIKEY_CLIENT_ID` and `DIGIKEY_CLIENT_SECRET` arrive from whatever
 launches the command, and nothing is written to disk or to `config.yaml`. There is no official
-DigiKey MCP server, so this is the vendor's own API rather than a second-hand wrapper; the MCP
-server here exposes `search_parts`, `get_part` and `library_sources`.
+DigiKey MCP server, so this is the vendor's own API; the MCP server here exposes `search_parts`,
+`get_part` and `library_sources`.
+
+Two backends speak that API. With `pip install 'eng-harness[digikey]'` the maintained
+[`digikey-api`](https://github.com/peeter123/digikey-api) package is used, whose models are
+generated from DigiKey's v4 OpenAPI documents; without it, the built-in HTTP client is used and no
+extra dependency is installed. `parts sources` prints which one is active, and
+`ENG_HARNESS_PARTS_BACKEND=library|http` pins the choice when a machine has both.
 
 Library **files** are a separate question, and `parts sources` answers it without flattery:
 KiCad's own libraries are already local and authoritative, SnapEDA and SamacSys hand files over

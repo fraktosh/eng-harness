@@ -203,8 +203,19 @@ def _fingerprint(dirs: Sequence[Path]) -> list[list[str | int]]:
     return signature
 
 
-def discover(refresh: bool = False) -> LibraryIndex:
-    """Build (or load) the index of installed libraries."""
+def discover(refresh: bool = False, project: Path | None = None) -> LibraryIndex:
+    """Build (or load) the index of installed libraries, plus a project's own.
+
+    ``project`` adds the libraries a schematic declares in ``sym-lib-table``/``fp-lib-table`` and
+    anything under its ``libs/`` folder. That is what makes an imported library visible to the
+    gate without the caller exporting environment variables first.
+    """
+    base = _installed(refresh)
+    return _with_project(base, project) if project is not None else base
+
+
+def _installed(refresh: bool) -> LibraryIndex:
+    """The machine-wide index, cached on disk."""
     symbols_roots = [path for path in symbol_dirs() if path.is_dir()]
     footprints_roots = [path for path in footprint_dirs() if path.is_dir()]
     signature = {
@@ -244,6 +255,93 @@ def discover(refresh: bool = False) -> LibraryIndex:
     if cache is not None and not index.empty:
         _write_cache(cache, signature, index)
     return index
+
+
+def project_libraries(project: Path) -> tuple[set[str], set[str]]:
+    """Symbol and footprint ids a project declares, from its library tables and ``libs/``."""
+    symbols: set[str] = set()
+    footprints: set[str] = set()
+    for table, kind in (("sym-lib-table", "symbol"), ("fp-lib-table", "footprint")):
+        for name, uri in _read_table(project / table).items():
+            path = _resolve_uri(uri, project)
+            if path is None:
+                continue
+            if kind == "symbol" and path.suffix == ".kicad_sym" and path.is_file():
+                symbols.update(f"{name}:{symbol}" for symbol in _symbols_in(path))
+            elif kind == "footprint" and path.suffix == ".pretty" and path.is_dir():
+                footprints.update(f"{name}:{model.stem}" for model in path.glob("*.kicad_mod"))
+    conventional = project / "libs"
+    if conventional.is_dir():
+        for library in conventional.glob("*.kicad_sym"):
+            symbols.update(f"{library.stem}:{symbol}" for symbol in _symbols_in(library))
+        for library in conventional.glob("*.pretty"):
+            footprints.update(
+                f"{library.stem}:{model.stem}" for model in library.glob("*.kicad_mod")
+            )
+    return symbols, footprints
+
+
+def _with_project(index: LibraryIndex, project: Path) -> LibraryIndex:
+    symbols, footprints = project_libraries(project)
+    if not symbols and not footprints:
+        return index
+    return LibraryIndex(
+        symbols=index.symbols | symbols,
+        footprints=index.footprints | footprints,
+        symbol_dirs=index.symbol_dirs + (project,),
+        footprint_dirs=index.footprint_dirs,
+    )
+
+
+def _symbols_in(path: Path) -> tuple[str, ...]:
+    try:
+        return symbol_names(path.read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        return ()
+
+
+def _resolve_uri(uri: str, project: Path) -> Path | None:
+    """Expand the variables KiCad allows in a library table entry."""
+    expanded = uri.replace("${KIPRJMOD}", str(project)).replace("$(KIPRJMOD)", str(project))
+    expanded = expanded.replace("${KICAD10_SYMBOL_DIR}", str(project))
+    candidate = Path(expanded)
+    if not candidate.is_absolute():
+        candidate = project / candidate
+    return candidate if candidate.exists() else None
+
+
+def _read_table(path: Path) -> dict[str, str]:
+    """Read ``(lib (name …)(uri …))`` entries from a KiCad library table."""
+    from eng_harness.kicad.sexpr import children, parse
+
+    if not path.is_file():
+        return {}
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    entries: dict[str, str] = {}
+    try:
+        forms = parse(text)
+    except Exception:  # a broken table must not take the whole check down
+        return {}
+    for form in forms:
+        for lib in children(form, "lib"):
+            # A table row is (lib (name "X")(type "KiCad")(uri "path")...): read the children,
+            # not the flattened arguments, or "name" itself looks like the library name.
+            name = _first_of(lib, "name")
+            uri = _first_of(lib, "uri")
+            if name and uri.endswith((".kicad_sym", ".pretty")):
+                entries[name] = uri
+    return entries
+
+
+def _first_of(node: object, key: str) -> str:
+    from eng_harness.kicad.sexpr import args, child
+
+    found = child(node, key)  # type: ignore[arg-type]
+    values = args(found) if found is not None else []
+    return values[0] if values else ""
 
 
 def _cache_file() -> Path | None:

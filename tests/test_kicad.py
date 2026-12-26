@@ -262,3 +262,75 @@ def test_cli_symbol_search_fails_for_a_made_up_name(
 def test_severity_values_are_stable() -> None:
     assert Severity.ERROR.value == "error"
     assert Severity.WARNING.value == "warning"
+
+
+# ------------------------------------------------------------------ project libraries
+
+
+PROJECT_SYMBOL = """(kicad_symbol_lib (version 20231120)
+  (symbol "LM358" (pin_names (offset 0.127))
+    (symbol "LM358_0_1" (rectangle (start -5 5) (end 5 -5)))
+  )
+)
+"""
+
+PROJECT_SCHEMATIC = """(kicad_sch (version 20231120) (generator eeschema)
+  (symbol (lib_id "SnapEDA:LM358") (at 100 100 0) (unit 1)
+    (property "Reference" "U1" (at 0 0 0))
+    (property "Value" "LM358" (at 0 0 0))
+    (property "Footprint" "MyParts:SOIC-8" (at 0 0 0))
+  )
+)
+"""
+
+
+def make_project(tmp_path: Path, *, table: bool = True) -> Path:
+    libs = tmp_path / "libs"
+    (libs / "MyParts.pretty").mkdir(parents=True)
+    (libs / "SnapEDA.kicad_sym").write_text(PROJECT_SYMBOL, encoding="utf-8")
+    (libs / "MyParts.pretty" / "SOIC-8.kicad_mod").write_text(
+        '(footprint "SOIC-8" (layer "F.Cu"))', encoding="utf-8"
+    )
+    if table:
+        (tmp_path / "sym-lib-table").write_text(
+            "(sym_lib_table (version 7)\n"
+            '  (lib (name "Tabbed")(type "KiCad")'
+            '(uri "${KIPRJMOD}/libs/SnapEDA.kicad_sym")(options "")(descr ""))\n)\n',
+            encoding="utf-8",
+        )
+    (tmp_path / "board.kicad_sch").write_text(PROJECT_SCHEMATIC, encoding="utf-8")
+    return tmp_path
+
+
+def test_a_project_library_is_indexed_without_environment_variables(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    index = library.discover(project=project)
+    assert index.has_symbol("SnapEDA:LM358")
+    assert index.has_footprint("MyParts:SOIC-8")
+
+
+def test_a_library_table_registers_its_own_nickname(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    index = library.discover(project=project)
+    assert index.has_symbol("Tabbed:LM358"), "the table's nickname must resolve, not the filename"
+
+
+def test_the_project_scope_keeps_the_installed_libraries(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    index = library.discover(project=project)
+    assert index.has_symbol("Device:R") or index.empty
+
+
+def test_a_broken_library_table_does_not_break_discovery(tmp_path: Path) -> None:
+    project = make_project(tmp_path)
+    (project / "sym-lib-table").write_text("(unbalanced", encoding="utf-8")
+    index = library.discover(project=project)
+    assert index.has_footprint("MyParts:SOIC-8"), "libs/ is still scanned"
+
+
+@needs_libraries
+def test_cli_check_sees_an_imported_library_with_no_setup(tmp_path: Path) -> None:
+    project = make_project(tmp_path, table=False)
+    result = CliRunner().invoke(app, ["kicad", "check", str(project / "board.kicad_sch")])
+    assert result.exit_code == 0, result.stdout
+    assert "ok: every part resolves" in result.stdout

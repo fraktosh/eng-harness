@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from eng_harness.errors import KicadError
@@ -20,6 +20,16 @@ from eng_harness.kicad.sexpr import (
 _POWER_PREFIXES = ("#PWR", "#FLG", "#GND", "#VCC")
 
 
+#: Property names a schematic may use for the orderable part number, most specific first.
+MPN_KEYS = (
+    "MPN",
+    "Manufacturer Part Number",
+    "Mfr. Part Number",
+    "Mfr Part Number",
+    "Part Number",
+)
+
+
 @dataclass(frozen=True)
 class Component:
     """One placed symbol."""
@@ -29,6 +39,22 @@ class Component:
     lib_id: str
     footprint: str
     unit: int = 1
+    #: Every ``(property "key" "value")`` on the symbol, so callers can ask for MPN and friends.
+    properties: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def mpn(self) -> str | None:
+        """The manufacturer part number, if the schematic carries one.
+
+        Deliberately not derived from ``Value``: "10k" is not a part number, and treating it as
+        one would turn a good check into a stream of false positives.
+        """
+        lowered = {key.lower(): value for key, value in self.properties.items()}
+        for key in MPN_KEYS:
+            found = lowered.get(key.lower())
+            if found and found.strip():
+                return found.strip()
+        return None
 
     @property
     def synthetic(self) -> bool:
@@ -103,4 +129,15 @@ def _component(form: Node) -> Component | None:
         lib_id=lib_id,
         footprint=property_of(form, "Footprint") or "",
         unit=unit,
+        properties=_properties(form),
     )
+
+
+def _properties(form: Node) -> dict[str, str]:
+    """Every ``(property "key" "value")`` pair on one symbol."""
+    collected: dict[str, str] = {}
+    for candidate in children(form, "property"):
+        fields = args(candidate)
+        if len(fields) >= 2:
+            collected[fields[0]] = fields[1]
+    return collected

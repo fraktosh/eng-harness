@@ -11,7 +11,9 @@ from typing import Annotated, Any
 import typer
 
 from eng_harness import analog, kicad, toolchain
-from eng_harness.errors import ConfigError
+from eng_harness.errors import ConfigError, HarnessError
+from eng_harness.kicad.checks import Problem, Severity
+from eng_harness.parts.link import Lookup
 
 spice_app = typer.Typer(
     help="Simulate an analog circuit with ngspice and verify it.", no_args_is_help=True
@@ -195,17 +197,38 @@ def kicad_check(
     schematic: Annotated[Path, typer.Argument(help="Schematic file (.kicad_sch).")],
     as_json: Annotated[bool, typer.Option("--json")] = False,
     refresh: Annotated[bool, typer.Option("--refresh", help="Rebuild the library index.")] = False,
+    parts: Annotated[
+        bool,
+        typer.Option("--parts", help="Resolve each MPN against the catalog (needs credentials)."),
+    ] = False,
 ) -> None:
-    """Resolve every symbol and footprint against the installed KiCad libraries."""
-    index = kicad.discover(refresh=refresh)
+    """Resolve every symbol, footprint and part number against real sources."""
+    # The project's own library tables and libs/ folder are always in scope, so an imported
+    # library is visible without exporting an environment variable first.
+    index = kicad.discover(refresh=refresh, project=schematic.parent)
     drawing = kicad.read(schematic)
     report = kicad.check(drawing, index)
+    lookups: tuple[Lookup, ...] = ()
+    problems = list(report.problems)
+
+    if parts:
+        from eng_harness.parts import backends
+        from eng_harness.parts.link import check_parts
+
+        try:
+            client = backends.open_client()
+        except HarnessError as exc:
+            problems.append(Problem(Severity.ERROR, "parts-unavailable", str(exc)))
+        else:
+            lookups, extra = check_parts(drawing, client)
+            problems.extend(extra)
     symbols, footprints = index.counts()
+    ok = not any(problem.severity is Severity.ERROR for problem in problems)
 
     if as_json:
         _json(
             {
-                "ok": report.ok,
+                "ok": ok,
                 "file": str(schematic),
                 "components": report.components,
                 "libraries": {"symbols": symbols, "footprints": footprints},
@@ -216,8 +239,20 @@ def kicad_check(
                         "reference": problem.reference,
                         "message": problem.message,
                     }
-                    for problem in report.problems
+                    for problem in problems
                 ],
+                "parts": [
+                    {
+                        "reference": lookup.reference,
+                        "mpn": lookup.mpn,
+                        "found": lookup.found,
+                        "manufacturer": lookup.part.manufacturer if lookup.part else None,
+                        "stock": lookup.part.stock if lookup.part else None,
+                    }
+                    for lookup in lookups
+                ]
+                if parts
+                else None,
             }
         )
     else:
@@ -225,15 +260,25 @@ def kicad_check(
             f"{schematic}: {report.components} components checked against "
             f"{symbols} symbols and {footprints} footprints"
         )
-        for problem in report.problems:
+        for problem in problems:
             reference = problem.reference or "-"
             typer.echo(f"  {problem.severity.value:<8}{reference:<8}{problem.message}")
-        if report.ok:
+        if parts and lookups:
+            typer.echo("")
+            for lookup in lookups:
+                part = lookup.part
+                if part is None:
+                    typer.echo(f"  {lookup.reference:<8}{lookup.mpn:<20}not in the catalog")
+                    continue
+                stock = f"{part.stock} in stock" if part.stock is not None else "stock unknown"
+                typer.echo(f"  {lookup.reference:<8}{lookup.mpn:<20}{part.manufacturer:<24}{stock}")
+        if ok:
             typer.echo("  ok: every part resolves to a real library entry")
         else:
-            _note(f"\n{len(report.errors)} error(s): this schematic names parts that do not exist")
+            errors = sum(1 for problem in problems if problem.severity is Severity.ERROR)
+            _note(f"\n{errors} error(s): something here does not exist")
 
-    if not report.ok:
+    if not ok:
         raise typer.Exit(1)
 
 

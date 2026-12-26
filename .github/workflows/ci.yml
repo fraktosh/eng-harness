@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           allow-prereleases: true
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,digikey]"
       - run: python scripts/validate_domains.py
       - run: pytest -q
       - run: ruff check .

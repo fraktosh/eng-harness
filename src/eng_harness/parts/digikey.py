@@ -47,6 +47,14 @@ class PartsError(HarnessError):
     """A parts lookup failed: no credentials, a rejected request, or an unexpected shape."""
 
 
+class PartNotFound(PartsError):
+    """The catalog has no such part.
+
+    Separate from a failed request on purpose: a missing part number is a fact about the design,
+    while an unreachable API is a fact about the network, and a check must not confuse them.
+    """
+
+
 @dataclass(frozen=True)
 class PriceBreak:
     """One quantity/price pair from the catalog."""
@@ -220,7 +228,7 @@ class DigiKeyClient:
         if response.status_code == 429:
             raise PartsError("DigiKey rate limit reached; wait before asking again")
         if response.status_code == 404:
-            raise PartsError(f"DigiKey has no record for {what}")
+            raise PartNotFound(f"DigiKey has no record for {what}")
         if response.status_code != 200:
             raise PartsError(f"DigiKey returned HTTP {response.status_code} for {what}")
         return _json(response, what)

@@ -6,6 +6,7 @@ from eng_harness.parts.digikey import (
     Credentials,
     DigiKeyClient,
     Part,
+    PartNotFound,
     PartsError,
     PriceBreak,
 )
@@ -17,6 +18,7 @@ __all__ = [
     "Credentials",
     "DigiKeyClient",
     "Part",
+    "PartNotFound",
     "PartsError",
     "PriceBreak",
     "Source",

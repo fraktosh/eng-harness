@@ -7,7 +7,7 @@ from typing import Annotated, Any
 
 import typer
 
-from eng_harness.parts import SOURCES, DigiKeyClient
+from eng_harness.parts import SOURCES, backends
 from eng_harness.parts.digikey import Part
 
 parts_app = typer.Typer(help="Look up real parts in the DigiKey catalog.", no_args_is_help=True)
@@ -56,7 +56,7 @@ def parts_search(
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Search the catalog for orderable parts."""
-    parts = DigiKeyClient.from_env().search(query, limit)
+    parts = backends.open_client().search(query, limit)
     if as_json:
         _json([_as_dict(part) for part in parts])
         return
@@ -75,7 +75,7 @@ def parts_show(
     as_json: Annotated[bool, typer.Option("--json")] = False,
 ) -> None:
     """Show one part with pricing, stock and datasheet link."""
-    part = DigiKeyClient.from_env().product(number)
+    part = backends.open_client().product(number)
     if as_json:
         _json(_as_dict(part))
         return
@@ -102,6 +102,16 @@ def parts_sources(
     if as_json:
         _json(rows)
         return
+    state = backends.describe()
+    typer.echo(
+        f"backend: {state['preferred']}"
+        + (
+            f" (digikey-api {state['library_version']})"
+            if state["preferred"] == "library" and state["library_version"]
+            else ""
+        )
+    )
+    typer.echo("")
     for row in rows:
         fetchable = "tool can fetch" if row["tool_can_fetch"] else "needs a human or a contract"
         typer.echo(f"{row['key']:<16}{row['access']:<9}{fetchable}")

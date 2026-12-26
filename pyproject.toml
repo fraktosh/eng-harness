@@ -21,6 +21,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML"]
+# The maintained DigiKey v4 client (Apache-2.0). Preferred over the built-in one when present.
+digikey = ["digikey-api>=2.1"]
 
 [project.scripts]
 eng-harness = "eng_harness.cli.main:main"
