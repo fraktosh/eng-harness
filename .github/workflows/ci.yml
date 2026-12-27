@@ -43,7 +43,9 @@ jobs:
       - run: pytest -q tests/test_circuits.py -rs
       - name: Prove the analog path end to end
         run: |
-          eng-harness doctor
+          # Exit 3 means a tool is missing. kicad-cli is not installed in this job, and the
+          # commands below fail on their own if ngspice is not.
+          eng-harness doctor || [ $? -eq 3 ]
           eng-harness spice design rc_lowpass --param r=1k --param c=100n
           eng-harness spice design resistor_divider --param r1=1k --param r2=1k --param vin=10
           eng-harness spice design inverting_amp --param rin=2k2 --param rf=22k --param vin=0.25

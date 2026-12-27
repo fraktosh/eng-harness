@@ -61,13 +61,23 @@ def test_unknown_or_unsafe_formats_are_unchanged(source: str) -> None:
     assert compact_text(source) == source
 
 
+def test_windows_line_endings_fold_but_lone_carriage_returns_do_not() -> None:
+    source = (_LOG * 40 + "result: completed\n").replace("\n", "\r\n")
+    report = compact_text(source)
+    assert "[previous line repeated 39 more times]\r\n" in report
+    assert report.endswith("result: completed\r\n")
+    assert report.count("\n") == report.count("\r\n")
+    for unsafe in (_LOG * 40 + "50%\r100%\n", source + _LOG):
+        assert compact_text(unsafe) == unsafe
+
+
 def test_compact_command_keeps_streams_and_failed_command_verbatim() -> None:
     script = f"import sys; print({_LOG!r} * 60, end=''); print('warning: detail', file=sys.stderr)"
     good = _cli("compact", "--", sys.executable, "-c", script)
     assert good.returncode == 0 and b"repeated 59 more times" in good.stdout
-    assert good.stderr == b"warning: detail\n"
+    assert good.stderr == f"warning: detail{os.linesep}".encode()
     bad = _cli("compact", "--", sys.executable, "-c", script + "; sys.exit(7)")
-    assert bad.returncode == 7 and bad.stdout == (_LOG * 60).encode()
+    assert bad.returncode == 7 and bad.stdout == (_LOG * 60).replace("\n", os.linesep).encode()
     assert bad.stderr == good.stderr
     assert _cli("compact", "--raw", "--", sys.executable, "-c", script).stdout == bad.stdout
 

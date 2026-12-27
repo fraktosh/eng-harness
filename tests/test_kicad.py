@@ -315,10 +315,21 @@ def test_a_library_table_registers_its_own_nickname(tmp_path: Path) -> None:
     assert index.has_symbol("Tabbed:LM358"), "the table's nickname must resolve, not the filename"
 
 
-def test_the_project_scope_keeps_the_installed_libraries(tmp_path: Path) -> None:
+def test_the_project_scope_keeps_the_installed_libraries(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # A stand-in for the installed libraries, so this runs on machines without KiCad.
+    installed = tmp_path / "installed"
+    installed.mkdir()
+    (installed / "Device.kicad_sym").write_text(
+        PROJECT_SYMBOL.replace("LM358", "R"), encoding="utf-8"
+    )
+    monkeypatch.setenv("KICAD_SYMBOL_DIR", str(installed))
+    monkeypatch.setenv(library.CACHE_ENV, str(tmp_path / "index.json"))
     project = make_project(tmp_path)
     index = library.discover(project=project)
-    assert index.has_symbol("Device:R") or index.empty
+    assert index.has_symbol("Device:R")
+    assert index.has_symbol("SnapEDA:LM358")
 
 
 def test_a_broken_library_table_does_not_break_discovery(tmp_path: Path) -> None:

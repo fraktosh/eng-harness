@@ -63,8 +63,15 @@ def _json_text(text: str) -> str | None:
 
 def compact_text(text: str, *, logs: bool = True) -> str:
     """Keep complete JSON values, or fold repeats and dots-only terminal progress."""
-    if not text or len(text) > MAX_BYTES or "\r" in text:
+    if not text or len(text) > MAX_BYTES:
         return text
+    if "\r" in text:
+        # Windows line endings are safe to fold; a lone "\r" redraws a line, so leave it alone.
+        if not text.count("\r") == text.count("\n") == text.count("\r\n"):
+            return text
+        unix = text.replace("\r\n", "\n")
+        compact = compact_text(unix, logs=logs)
+        return text if compact == unix else compact.replace("\n", "\r\n")
     try:
         if not MIN_SAVING < len(text.encode("utf-8")) <= MAX_BYTES:
             return text
