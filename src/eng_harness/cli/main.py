@@ -9,7 +9,10 @@ from typing import Annotated
 
 import typer
 
+from eng_harness.cli import circuits as circuits_cli
+from eng_harness.cli import compaction as compaction_cli
 from eng_harness.cli import execution as execution_cli
+from eng_harness.cli import parts as parts_cli
 from eng_harness.config import Config, load_config
 from eng_harness.core.compiler import CompiledPrompt
 from eng_harness.core.context import dedupe, with_context
@@ -21,7 +24,7 @@ from eng_harness.scaffold import add_domain as scaffold_domain
 from eng_harness.validation import footprint
 
 app = typer.Typer(
-    help="Run engineering research prompts with only the context they need.",
+    help="Compact coding-agent tool output and run engineering research workflows.",
     no_args_is_help=True,
     add_completion=False,
     pretty_exceptions_enable=False,
@@ -30,6 +33,14 @@ app.add_typer(execution_cli.catalog, name="catalog")
 app.add_typer(execution_cli.evidence, name="evidence")
 app.command("capabilities")(execution_cli.discover)
 app.command("execute")(execution_cli.execute)
+app.add_typer(circuits_cli.spice_app, name="spice")
+app.add_typer(circuits_cli.kicad_app, name="kicad")
+app.add_typer(parts_cli.parts_app, name="parts")
+app.command("doctor")(circuits_cli.doctor)
+app.command("compact")(compaction_cli.terminal)
+app.command("compact-mcp")(compaction_cli.proxy)
+app.command("compact-hook")(compaction_cli.claude_hook)
+app.command("compact-shims")(compaction_cli.shims)
 
 ConfigOption = Annotated[Path | None, typer.Option("--config", help="Path to config.yaml.")]
 

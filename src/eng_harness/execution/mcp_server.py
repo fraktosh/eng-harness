@@ -25,7 +25,7 @@ from eng_harness.execution.spice import SIMULATOR, SpiceInput, simulate
 server = Server("eng-harness-rc", version=SIMULATOR)
 
 
-@server.list_tools()  # type: ignore[no-untyped-call, misc]
+@server.list_tools()  # type: ignore[no-untyped-call, untyped-decorator]
 async def list_tools() -> list[types.Tool]:
     spec = capability("spice_rc")
     return [
@@ -39,7 +39,7 @@ async def list_tools() -> list[types.Tool]:
     ]
 
 
-@server.call_tool()  # type: ignore[misc]
+@server.call_tool()  # type: ignore[untyped-decorator]
 async def call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name != "spice_rc":
         raise ValueError("unknown simulation")
@@ -47,24 +47,24 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         return (await simulate(SpiceInput.model_validate(arguments))).model_dump(mode="json")
 
 
-@server.list_resources()  # type: ignore[no-untyped-call, misc]
+@server.list_resources()  # type: ignore[no-untyped-call, untyped-decorator]
 async def list_resources() -> list[types.Resource]:
     return [types.Resource(uri=AnyUrl(RESOURCE), name="RC simulator", mimeType="text/plain")]
 
 
-@server.read_resource()  # type: ignore[no-untyped-call, misc]
+@server.read_resource()  # type: ignore[no-untyped-call, untyped-decorator]
 async def read_resource(uri: AnyUrl) -> str:
     if str(uri) != RESOURCE:
         raise ValueError("resource unavailable")
     return "Constrained RC step response, simulator version 1."
 
 
-@server.list_prompts()  # type: ignore[no-untyped-call, misc]
+@server.list_prompts()  # type: ignore[no-untyped-call, untyped-decorator]
 async def list_prompts() -> list[types.Prompt]:
     return [types.Prompt(name="rc-review", description="Review an RC step-response experiment.")]
 
 
-@server.get_prompt()  # type: ignore[no-untyped-call, misc]
+@server.get_prompt()  # type: ignore[no-untyped-call, untyped-decorator]
 async def get_prompt(name: str, arguments: dict[str, str] | None) -> types.GetPromptResult:
     if name != "rc-review":
         raise ValueError("unknown prompt")

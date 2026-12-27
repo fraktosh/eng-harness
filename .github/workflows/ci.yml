@@ -1,10 +1,13 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
+
 permissions:
   contents: read
+
 jobs:
   test:
     strategy:
@@ -19,9 +22,31 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           allow-prereleases: true
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev,digikey]"
       - run: python scripts/validate_domains.py
       - run: pytest -q
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
+
+  simulation:
+    # The analog path is only proven against a real solver, so install one.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ngspice
+      - run: ngspice --version
+      - run: pip install -e ".[dev]"
+      - run: pytest -q tests/test_circuits.py -rs
+      - name: Prove the analog path end to end
+        run: |
+          # Exit 3 means a tool is missing. kicad-cli is not installed in this job, and the
+          # commands below fail on their own if ngspice is not.
+          eng-harness doctor || [ $? -eq 3 ]
+          eng-harness spice design rc_lowpass --param r=1k --param c=100n
+          eng-harness spice design resistor_divider --param r1=1k --param r2=1k --param vin=10
+          eng-harness spice design inverting_amp --param rin=2k2 --param rf=22k --param vin=0.25
+          eng-harness spice design sallen_key --param r1=1k --param r2=1k --param c1=10n --param c2=4n7

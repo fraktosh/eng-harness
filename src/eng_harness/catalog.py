@@ -65,9 +65,9 @@ class Entry(Contract):
     disposition: str
     implementation: str | None
     evidence: list[str]
-    side_effect: Literal[
-        "none", "read-only", "additive", "destructive", "physical", "irreversible"
-    ] | None
+    side_effect: (
+        Literal["none", "read-only", "additive", "destructive", "physical", "irreversible"] | None
+    )
     applicability: str
     license: str | None
     maintenance: str | None
@@ -184,7 +184,7 @@ def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def load_catalog(path: Path | None = None) -> Catalog:
-    source = path or files("eng_harness").joinpath("data", "eecs-catalog.json")
+    source = path or files("eng_harness").joinpath("data").joinpath("eecs-catalog.json")
     try:
         return Catalog.model_validate(
             json.loads(source.read_text(encoding="utf-8"), object_pairs_hook=_unique)

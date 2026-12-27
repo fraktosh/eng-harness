@@ -9,3 +9,6 @@ build/
 .ruff_cache/
 .eng-harness/
 .env
+._*
+.DS_Store
+Thumbs.db

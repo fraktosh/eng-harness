@@ -95,8 +95,7 @@ class BaseLLMAdapter(ABC):
         )
 
     @abstractmethod
-    def _url(self) -> str:
-        ...
+    def _url(self) -> str: ...
 
     def _headers(self, api_key: str | None) -> dict[str, str]:
         if not api_key:
@@ -105,12 +104,10 @@ class BaseLLMAdapter(ABC):
         return {name: f"Bearer {api_key}" if name.lower() == "authorization" else api_key}
 
     @abstractmethod
-    def _payload(self, request: LLMRequest) -> dict[str, Any]:
-        ...
+    def _payload(self, request: LLMRequest) -> dict[str, Any]: ...
 
     @abstractmethod
-    def _parse(self, data: Any) -> LLMResponse:
-        ...
+    def _parse(self, data: Any) -> LLMResponse: ...
 
     def complete(self, request: LLMRequest) -> LLMResponse:
         if request.tools and not self.supports_tools:

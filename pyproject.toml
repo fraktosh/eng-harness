@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "eng-harness"
 version = "0.1.0"
-description = "LLM-agnostic engineering research harness that loads only the domain rules a query needs."
+description = "Compact terminal and MCP output for your coding agent, with optional engineering workflows."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
@@ -21,6 +21,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML"]
+# The maintained DigiKey v4 client (Apache-2.0). Preferred over the built-in one when present.
+digikey = ["digikey-api>=2.1"]
 
 [project.scripts]
 eng-harness = "eng_harness.cli.main:main"
@@ -38,6 +40,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+# macOS writes AppleDouble "._name" files onto non-native volumes; they are binary metadata.
+extend-exclude = ["._*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
