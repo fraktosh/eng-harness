@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "mcp_version": "2025-11-25",
   "sources": {
     "mcp-tools": {
@@ -159,16 +159,20 @@
         "ngspice",
         "mcp-sdk"
       ],
-      "last_verified": "2026-12-26",
-      "status": "simulated-only",
-      "reason": "Bounded fake RC simulator and versioned netlist. No ngspice or LTspice execution was reproduced.",
+      "last_verified": "2026-12-27",
+      "status": "implemented",
+      "reason": "Runs validated decks on a local ngspice and checks four circuit families against closed-form results. LTspice is not supported, and MCP exposes only the bounded RC simulator.",
       "skills": [
         "circuit_simulation"
       ],
       "verification_level": "L1",
-      "disposition": "built-in-fake",
-      "implementation": "spice_rc",
+      "disposition": "built-in",
+      "implementation": "eng_harness.analog",
       "evidence": [
+        "tests/test_circuits.py::test_rc_lowpass_matches_the_closed_form_on_the_real_solver",
+        "tests/test_circuits.py::test_every_family_verifies_against_the_real_solver",
+        "tests/test_circuits.py::test_a_singular_matrix_is_a_failure_not_a_result",
+        "tests/test_circuits.py::test_refuses_host_access_and_shell_escapes",
         "tests/test_phase1.py::test_spice_direct"
       ],
       "side_effect": "none",
@@ -179,14 +183,16 @@
       "architectures": [],
       "dependencies": [
         "Python 3.10+",
+        "ngspice",
         "mcp==1.30.0"
       ],
-      "credentials": "none for the built-in simulation",
-      "network": "none or configured loopback MCP",
+      "credentials": "none",
+      "network": "none, or configured loopback MCP for the RC simulator",
       "input_schema": "spice_rc input",
       "output_schema": "spice_rc output",
       "policy": [
-        "host-allowlist"
+        "host-allowlist",
+        "deck-allowlist"
       ],
       "events": [
         "before_tool",
@@ -195,7 +201,10 @@
         "verification_success"
       ],
       "known_gaps": [
-        "Bounded fake RC simulator and versioned netlist. No ngspice or LTspice execution was reproduced."
+        "No LTspice support.",
+        "ngspice runs through the CLI and Python API, not over MCP.",
+        "Only the four built-in families are checked against a closed form. Other decks run without a correctness check.",
+        "The ngspice tests are skipped where ngspice is not installed. CI runs them on Ubuntu."
       ],
       "security_concerns": [
         "untrusted metadata and results are not authorization"

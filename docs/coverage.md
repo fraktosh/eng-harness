@@ -1,21 +1,21 @@
 # EECS catalog coverage
 
-Catalog 1.0.0 targets MCP 2025-11-25.
+Catalog 1.1.0 targets MCP 2025-11-25.
 
 Sources describe external components. Test references are local Phase 1 evidence.
 
 Partial implementations and unverified claim details are described per row.
 
-- implemented · 21
+- implemented · 22
 - rejected · 3
-- simulated-only · 22
+- simulated-only · 21
 - unsupported · 4
 - unverified · 43
 - wrapper-available · 7
 
 | ID | Entry | Status | Disposition |
 |---|---|---|---|
-| 1 | SPICE Circuit Simulation | simulated-only | Bounded fake RC simulator and versioned netlist. No ngspice or LTspice execution was reproduced. [ngspice](https://ngspice.sourceforge.io/docs.html) [mcp-sdk](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.0) |
+| 1 | SPICE Circuit Simulation | implemented | Runs validated decks on a local ngspice and checks four circuit families against closed-form results. LTspice is not supported, and MCP exposes only the bounded RC simulator. [ngspice](https://ngspice.sourceforge.io/docs.html) [mcp-sdk](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.0) |
 | 2 | Power Flow Analysis | wrapper-available | PowerMCP documents OpenDSS. Feeder and hosting-capacity scope were not reproduced. [powermcp](https://github.com/Power-Agent/PowerMCP) [opendss](https://opendss.epri.com/opendss_documentation.html) |
 | 3 | PowerFactory Automation | unverified | Vendor scripting exists. The exact wrapper, tool count and study coverage need a pinned source. [powerfactory](https://www.digsilent.org/en/scripting-and-automation.html) |
 | 4 | PyPSA Energy Modeling | wrapper-available | Publisher documents the wrapper. No model or solver run was reproduced. [pypsa](https://github.com/open-energy-transition/pypsa-mcp) |

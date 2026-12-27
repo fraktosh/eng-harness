@@ -79,7 +79,7 @@ eng-harness spice run my.cir --keep                  # simulate, keep deck, log 
 
 `spice design` synthesizes the netlist from the component values, runs ngspice, parses the
 `.raw` plot (binary or ASCII), and compares the measurement with the textbook formula for that
-topology. The expected value is computed in Rust, independently of the simulator, so a
+topology. The expected value is computed in Python, independently of the simulator, so a
 disagreeing run exits non-zero instead of being reported as a success.
 
 | Family | Check |
